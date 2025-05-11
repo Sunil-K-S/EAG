@@ -16,6 +16,8 @@ import sqlite3
 from io import StringIO
 from tqdm import tqdm
 import hashlib
+import os
+os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
 # Models
 from models import (

@@ -21,7 +21,15 @@ except ImportError:
 model = ModelManager()
 
 
-prompt_path = "prompts/perception_prompt.txt"
+def select_perception_prompt_path(strategy: str) -> str:
+    if strategy == "conservative":
+        return "prompts/perception_prompt_conservative.txt"
+    elif strategy == "exploratory":
+        return "prompts/perception_prompt_exploratory.txt"
+    elif strategy == "strategic":
+        return "prompts/perception_prompt_strategic.txt"
+    else:
+        return "prompts/perception_prompt.txt"  # default
 
 class PerceptionResult(BaseModel):
     intent: str
@@ -30,9 +38,9 @@ class PerceptionResult(BaseModel):
     tags: List[str] = []
     selected_servers: List[str] = []  # 🆕 NEW field
 
-async def extract_perception(user_input: str, mcp_server_descriptions: dict) -> PerceptionResult:
+async def extract_perception(user_input: str, mcp_server_descriptions: dict, last_tool: str = None, last_result: str = None, synthesis_only: bool = False, strategy: str = "default") -> PerceptionResult:
     """
-    Extracts perception details and selects relevant MCP servers based on the user query.
+    Extracts perception details and selects relevant MCP servers based on the user query and context.
     """
 
     server_list = []
@@ -42,14 +50,20 @@ async def extract_perception(user_input: str, mcp_server_descriptions: dict) -> 
 
     servers_text = "\n".join(server_list)
 
+    prompt_path = select_perception_prompt_path(strategy)
     prompt_template = load_prompt(prompt_path)
-    
+
+    last_tool_block = f"Last tool used: {last_tool}" if last_tool else ""
+    last_result_block = f"Last tool result: {last_result}" if last_result else ""
+    context_state_block = "Agent is in synthesis mode: Please suggest synthesizing an answer from the last tool result." if synthesis_only else ""
 
     prompt = prompt_template.format(
         servers_text=servers_text,
-        user_input=user_input
+        user_input=user_input,
+        last_tool_block=last_tool_block,
+        last_result_block=last_result_block,
+        context_state_block=context_state_block
     )
-    
 
     try:
         raw = await model.generate_text(prompt)
@@ -80,12 +94,17 @@ async def extract_perception(user_input: str, mcp_server_descriptions: dict) -> 
 
 
 async def run_perception(context: AgentContext, user_input: Optional[str] = None):
-
     """
-    Clean wrapper to call perception from context.
+    Clean wrapper to call perception from context, now context-aware and strategy-aware.
     """
+    strategy = getattr(getattr(context, "agent_profile", None), "strategy", None)
+    strategy_type = getattr(strategy, "type", "default") if strategy else "default"
     return await extract_perception(
         user_input = user_input or context.user_input,
-        mcp_server_descriptions=context.mcp_server_descriptions
+        mcp_server_descriptions=context.mcp_server_descriptions,
+        last_tool=getattr(context, "last_tool", None),
+        last_result=getattr(context, "last_tool_result", None),
+        synthesis_only=getattr(context, "synthesis_only", False),
+        strategy=strategy_type
     )
 

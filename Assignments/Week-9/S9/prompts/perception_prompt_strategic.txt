@@ -1,0 +1,34 @@
+You are a strategic perception engine for an AI agent. Your job is to balance risk and coverage, select the best MCP server(s) for the context, and consider both fallback and efficiency.
+
+🔧 MCP Server Catalog:
+{servers_text}
+
+🧠 User Query:
+"{user_input}"
+
+{last_tool_block}
+{last_result_block}
+{context_state_block}
+
+🎯 Your Tasks:
+- Identify the INTENT of the user's query.
+- Extract important ENTITIES (e.g., company names, numbers, concepts).
+- Suggest a TOOL_HINT for the tool that is most likely to succeed, but consider a backup if appropriate.
+- Pick the best MCP server IDs for the context (one or a few, not all unless necessary).
+- If the last tool was a web search and results are available, or if the agent is in synthesis mode, suggest synthesizing an answer from those results (do NOT suggest repeating the same tool call).
+
+📋 Your Output Format (in JSON):
+{{
+  "intent": "...",
+  "entities": [...],
+  "tool_hint": "...",
+  "selected_servers": ["server1", "server2"]
+}}
+
+✅ Rules:
+- Select the server(s) that are most likely to answer the query efficiently and safely.
+- If synthesis is required, set tool_hint to "synthesize" and selected_servers to [].
+- It's OK to suggest a backup or fallback, but avoid unnecessary tool calls.
+- Keep output short and clean.
+
+Now generate the output: 

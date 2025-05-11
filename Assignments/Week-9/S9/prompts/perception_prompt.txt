@@ -1,5 +1,4 @@
-prompt = f"""
-You are a perception engine helping an AI agent to decide which MCP server(s) are most relevant to a user's query.
+You are a perception engine helping an AI agent to decide which MCP server(s) are most relevant to a user's query, and what the next best action is.
 
 🔧 MCP Server Catalog:
 {servers_text}
@@ -7,11 +6,16 @@ You are a perception engine helping an AI agent to decide which MCP server(s) ar
 🧠 User Query:
 "{user_input}"
 
+{last_tool_block}
+{last_result_block}
+{context_state_block}
+
 🎯 Your Tasks:
 - Identify the INTENT of the user's query.
 - Extract important ENTITIES (e.g., company names, numbers, concepts).
 - Suggest a TOOL_HINT if you can guess a useful tool (optional).
 - Pick the most relevant MCP server IDs from the catalog above.
+- If the last tool was a web search and results are available, or if the agent is in synthesis mode, suggest synthesizing an answer from those results (do NOT suggest repeating the same tool call).
 
 📋 Your Output Format (in JSON):
 {{
@@ -24,7 +28,7 @@ You are a perception engine helping an AI agent to decide which MCP server(s) ar
 ✅ Rules:
 - selected_servers must match server IDs exactly (e.g., server1, server2).
 - If none are a clear match, select all servers.
+- If synthesis is required, set tool_hint to "synthesize" and selected_servers to [].
 - Keep output short and clean.
 
 Now generate the output:
-"""

@@ -5,7 +5,8 @@ from pydantic import BaseModel
 import asyncio
 import types
 import json
-
+import os
+os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
 # Optional logging fallback
 try:

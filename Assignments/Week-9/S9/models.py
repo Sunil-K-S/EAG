@@ -164,6 +164,10 @@ class SearchInput(BaseModel):
 class SearchDocumentsInput(BaseModel):
     query: str
 
+class SynthesisInput(BaseModel):
+    query: str
+    evidence: str
+
 class UrlInput(BaseModel):
     url: str
 

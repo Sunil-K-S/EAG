@@ -40,14 +40,18 @@ mcp_servers:
     script: mcp_server_2.py
     cwd: /Users/sunilkovilasampath/Workspace/gc/TSAI/EAG/Assignments/Week-9/S9
     description: "Load, search and extract within webpages, local PDFs or other documents. Web and document specialist"
-    capabilities: ["search_stored_documents", "convert_webpage_url_into_markdown", "extract_pdf"]
-    basic_tools: [convert_webpage_url_into_markdown, duckduckgo_search_results]
+    capabilities: ["search_stored_documents", "convert_webpage_url_into_markdown", "extract_pdf", "synthesize_answer"]
+    basic_tools: [convert_webpage_url_into_markdown, synthesize_answer, duckduckgo_search_results]
   - id: websearch
     script: mcp_server_3.py
     cwd: /Users/sunilkovilasampath/Workspace/gc/TSAI/EAG/Assignments/Week-9/S9
     description: "Webtools to search internet for queries and fetch content for a specific web page"
-    capabilities: ["duckduckgo_search_results", "download_raw_html_from_url"]
-    basic_tools: [duckduckgo_search_results]
+    capabilities: [
+      "duckduckgo_search_results",
+      "download_raw_html_from_url",
+      "duckduckgo_search_and_fetch" # Search DuckDuckGo using Selenium and fetch the main content of the first result
+    ]
+    basic_tools: [duckduckgo_search_results, duckduckgo_search_and_fetch]
   # - id: memory
   #   script: modules/mcp_server_memory.py
   #   cwd: I:/TSAI/2025/EAG/Session 9/S9

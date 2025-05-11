@@ -23,16 +23,18 @@ import trafilatura
 import pymupdf4llm
 import re
 import base64 # ollama needs base64-encoded-image
-
+import os
+from models import SynthesisInput
+os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
 mcp = FastMCP("Calculator")
 
 EMBED_URL = "http://localhost:11434/api/embeddings"
-OLLAMA_CHAT_URL = "http://localhost:11434/api/chat"
+OLLAMA_CHAT_URL = "http://localhost:11434/api/generate"
 OLLAMA_URL = "http://localhost:11434/api/generate"
 EMBED_MODEL = "nomic-embed-text"
 GEMMA_MODEL = "gemma3:12b"
-PHI_MODEL = "phi4:latest"
+PHI_MODEL = "phi3"
 QWEN_MODEL = "qwen2.5:32b-instruct-q4_0 "
 CHUNK_SIZE = 256
 CHUNK_OVERLAP = 40
@@ -399,6 +401,47 @@ def ensure_faiss_ready():
         process_documents()
     else:
         mcp_log("INFO", "Index already exists. Skipping regeneration.")
+
+
+@mcp.tool()
+def synthesize_answer(input: SynthesisInput) -> PythonCodeOutput:
+    """
+    Synthesize a final answer from the provided context and search results.
+    """
+    prompt = f"""User question: {input.query}\nHere is the evidence:\n{input.evidence}\n\nPlease answer the user's question in your own words, using the information above. If you don't know, say so."""
+    try:
+        response = requests.post(
+            OLLAMA_CHAT_URL,
+            json={
+                "model": PHI_MODEL,
+                "prompt": prompt,
+                "stream": True
+            },
+            stream=True
+        )
+        response.raise_for_status()
+        answer_parts = []
+        for line in response.iter_lines():
+            if not line:
+                continue
+            try:
+                data = json.loads(line)
+                answer_parts.append(data.get("response", ""))
+                if data.get("done", False):
+                    break
+            except Exception as e:
+                continue  # skip malformed lines
+        answer = "".join(answer_parts).strip()
+        if not answer:
+            answer = "[ERROR: No answer from LLM. Raw response: (empty)]"
+        # Always return a valid JSON string
+        result_json = json.dumps({"result": answer})
+        print(f"[synthesize_answer] Returning: {result_json}")
+        return PythonCodeOutput(result=result_json)
+    except Exception as e:
+        error_json = json.dumps({"result": f"[ERROR: Exception in synthesize_answer: {e}]"})
+        print(f"[synthesize_answer] Exception: {error_json}")
+        return PythonCodeOutput(result=error_json)
 
 
 if __name__ == "__main__":

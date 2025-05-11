@@ -41,7 +41,18 @@ class AgentLoop:
                 print(f"[perception] {perception}")
 
                 selected_servers = perception.selected_servers
-                selected_tools = self.mcp.get_tools_from_servers(selected_servers)
+
+                # PATCH: If synthesis step, ensure correct server and tool selection
+                if perception.tool_hint and perception.tool_hint.lower() == "synthesize":
+                    if not selected_servers:
+                        selected_servers = ["documents"]
+                        log("loop", "[PATCH] Synthesis step detected with no selected_servers. Defaulting to ['documents'] for synthesize_answer.")
+                    selected_tools = self.mcp.get_tools_from_servers(selected_servers)
+                    selected_tools = [t for t in selected_tools if getattr(t, 'name', None) == "synthesize_answer"]
+                    log("loop", "[PATCH] Synthesis step: restricting tools to synthesize_answer only.")
+                else:
+                    selected_tools = self.mcp.get_tools_from_servers(selected_servers)
+
                 if not selected_tools:
                     log("loop", "⚠️ No tools selected — aborting step.")
                     break
@@ -53,15 +64,27 @@ class AgentLoop:
                     exploration_mode=self.context.agent_profile.strategy.exploration_mode,
                 )
 
-                plan = await generate_plan(
-                    user_input=self.context.user_input,
-                    perception=perception,
-                    memory_items=self.context.memory.get_session_items(),
-                    tool_descriptions=tool_descriptions,
-                    prompt_path=prompt_path,
-                    step_num=step + 1,
-                    max_steps=max_steps,
-                )
+                # PATCH: If synthesis step, inject evidence into user_input for plan
+                if perception.tool_hint and perception.tool_hint.lower() == "synthesize" and hasattr(self.context, "evidence_override"):
+                    plan = await generate_plan(
+                        user_input=f"{self.context.user_input}\n\nEVIDENCE:\n{self.context.evidence_override}",
+                        perception=perception,
+                        memory_items=self.context.memory.get_session_items(),
+                        tool_descriptions=tool_descriptions,
+                        prompt_path=prompt_path,
+                        step_num=step + 1,
+                        max_steps=max_steps,
+                    )
+                else:
+                    plan = await generate_plan(
+                        user_input=self.context.user_input,
+                        perception=perception,
+                        memory_items=self.context.memory.get_session_items(),
+                        tool_descriptions=tool_descriptions,
+                        prompt_path=prompt_path,
+                        step_num=step + 1,
+                        max_steps=max_steps,
+                    )
                 print(f"[plan] {plan}")
 
                 # === Execution ===
@@ -88,6 +111,56 @@ class AgentLoop:
                             return {"status": "done", "result": self.context.final_answer}
                         elif result.startswith("FURTHER_PROCESSING_REQUIRED:"):
                             content = result.split("FURTHER_PROCESSING_REQUIRED:")[1].strip()
+                            # --- IMPROVED POST-PROCESSING HEURISTIC (SYNTHESIZE FROM SEARCH RESULTS) ---
+                            entities = getattr(self.context, "entities", None)
+                            def is_search_result(text):
+                                # Heuristic: starts with 'Found' and has multiple 'URL:' lines
+                                if text.lower().startswith("found") and text.count("URL:") >= 2:
+                                    return True
+                                return False
+                            if is_search_result(content):
+                                # Instead of returning as FINAL_ANSWER, ask LLM to synthesize an answer
+                                self.context.user_input_override = (
+                                    f"Original user task: {self.context.user_input}\n\n"
+                                    f"Here are the search results:\n\n"
+                                    f"{content}\n\n"
+                                    f"Please answer the user's question in your own words, using the information above. If you don't know, say so."
+                                )
+                                self.context.evidence_override = content  # <-- Store evidence for synthesis
+                                log("loop", f"📨 Forwarding search results for synthesis to next step:\n{self.context.user_input_override}\n\n")
+                                log("loop", f"🔁 Continuing based on FURTHER_PROCESSING_REQUIRED — Step {step+1} continues...")
+                                break  # Step will continue
+                            matches = []
+                            if entities:
+                                # Find all lines/paragraphs that mention any entity
+                                for para in content.split("\n"):
+                                    if any(e.lower() in para.lower() for e in entities):
+                                        matches.append(para.strip())
+                                if matches:
+                                    answer = " ".join(matches[:2])  # Return up to 2 relevant lines/paragraphs
+                                    self.context.final_answer = f"FINAL_ANSWER: {answer}"
+                                    self.context.update_subtask_status("solve_sandbox", "success")
+                                    self.context.memory.add_tool_output(
+                                        tool_name="solve_sandbox",
+                                        tool_args={"plan": plan},
+                                        tool_result={"result": self.context.final_answer},
+                                        success=True,
+                                        tags=["sandbox", "auto_extracted"],
+                                    )
+                                    return {"status": "done", "result": self.context.final_answer}
+                            if content.strip():
+                                # If content is non-empty, just return it
+                                self.context.final_answer = f"FINAL_ANSWER: {content.strip()}"
+                                self.context.update_subtask_status("solve_sandbox", "success")
+                                self.context.memory.add_tool_output(
+                                    tool_name="solve_sandbox",
+                                    tool_args={"plan": plan},
+                                    tool_result={"result": self.context.final_answer},
+                                    success=True,
+                                    tags=["sandbox", "auto_extracted"],
+                                )
+                                return {"status": "done", "result": self.context.final_answer}
+                            # --- END IMPROVED POST-PROCESSING HEURISTIC ---
                             self.context.user_input_override  = (
                                 f"Original user task: {self.context.user_input}\n\n"
                                 f"Your last tool produced this result:\n\n"
