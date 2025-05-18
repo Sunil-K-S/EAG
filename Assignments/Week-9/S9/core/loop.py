@@ -25,6 +25,14 @@ class AgentLoop:
         self.mcp = self.context.dispatcher
         self.model = ModelManager()
 
+    def is_valid_python(self, code: str) -> bool:
+        try:
+            compile(code, "<solve_plan>", "exec")
+            return True
+        except SyntaxError as e:
+            log("loop", f"⚠️ Invalid Python code: {e}")
+            return False
+
     async def run(self):
         max_steps = self.context.agent_profile.strategy.max_steps
 
@@ -89,6 +97,12 @@ class AgentLoop:
 
                 # === Execution ===
                 if re.search(r"^\s*(async\s+)?def\s+solve\s*\(", plan, re.MULTILINE):
+                    # === Plan validity check ===
+                    if not self.is_valid_python(plan):
+                        log("loop", "⚠️ LLM returned invalid Python code. Skipping execution.")
+                        self.context.final_answer = "FINAL_ANSWER: [Planning error: LLM returned invalid code]"
+                        return {"status": "done", "result": self.context.final_answer}
+
                     print("[loop] Detected solve() plan — running sandboxed...")
 
                     self.context.log_subtask(tool_name="solve_sandbox", status="pending")

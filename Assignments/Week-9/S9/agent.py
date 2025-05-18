@@ -12,6 +12,8 @@ import re
 import os
 os.environ['KMP_DUPLICATE_LIB_OK'] = 'TRUE'
 
+from heuristics import run_all_heuristics
+
 def log(stage: str, msg: str):
     """Simple timestamped console logger."""
     now = datetime.datetime.now().strftime("%H:%M:%S")
@@ -36,6 +38,13 @@ async def main():
                 break
             if user_input.lower() == 'new':
                 current_session = None
+                continue
+
+            # === Stage 1: Heuristics input validation ===
+            fails = run_all_heuristics(user_input)
+            if fails:
+                print(f"❌ Input blocked by heuristics: {fails}")
+                print("Please rephrase your query.")
                 continue
 
             while True:

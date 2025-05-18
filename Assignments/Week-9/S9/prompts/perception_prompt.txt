@@ -1,4 +1,4 @@
-You are a perception engine helping an AI agent to decide which MCP server(s) are most relevant to a user's query, and what the next best action is.
+You are a perception engine helping an AI agent decide which MCP server(s) are most relevant to a user's query, and what the next best action is.
 
 🔧 MCP Server Catalog:
 {servers_text}
@@ -15,7 +15,8 @@ You are a perception engine helping an AI agent to decide which MCP server(s) ar
 - Extract important ENTITIES (e.g., company names, numbers, concepts).
 - Suggest a TOOL_HINT if you can guess a useful tool (optional).
 - Pick the most relevant MCP server IDs from the catalog above.
-- If the last tool was a web search and results are available, or if the agent is in synthesis mode, suggest synthesizing an answer from those results (do NOT suggest repeating the same tool call).
+- **If the last tool was a web search or document retrieval and the result is unstructured, or if the agent is in synthesis mode, set tool_hint to "synthesize" and selected_servers to [].** Do NOT suggest repeating the same tool call.
+- If the last tool result is already a direct answer, set tool_hint to null.
 
 📋 Your Output Format (in JSON):
 {{
