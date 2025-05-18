@@ -57,7 +57,18 @@ async def main():
                         print(f"\n💡 Final Answer: {answer.split('FINAL_ANSWER:')[1].strip()}")
                         break
                     elif "FURTHER_PROCESSING_REQUIRED:" in answer:
-                        user_input = answer.split("FURTHER_PROCESSING_REQUIRED:")[1].strip()
+                        # Auto-continue: use context's user_input_override if set, else use extracted string
+                        if hasattr(context, 'user_input_override') and context.user_input_override:
+                            user_input = context.user_input_override
+                        else:
+                            user_input = answer.split("FURTHER_PROCESSING_REQUIRED:")[1].strip()
+                            # Try to extract 'result' from JSON if present
+                            try:
+                                parsed = json.loads(user_input)
+                                if isinstance(parsed, dict) and "result" in parsed:
+                                    user_input = parsed["result"]
+                            except Exception:
+                                pass
                         print(f"\n🔁 Further Processing Required: {user_input}")
                         continue  # 🧠 Re-run agent with updated input
                     else:

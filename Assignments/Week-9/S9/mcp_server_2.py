@@ -406,7 +406,11 @@ def ensure_faiss_ready():
 @mcp.tool()
 def synthesize_answer(input: SynthesisInput) -> PythonCodeOutput:
     """
-    Synthesize a final answer from the provided context and search results.
+    Synthesize or summarize a final answer from the provided context and search results.
+    Use this tool to generate a summary, synthesis, or final answer based on evidence or search results.
+    This tool should be used for summarization, synthesis, or when a summary of evidence is required.
+    Usage: input={"input": {"query": "user question", "evidence": "search results or context"}}
+    result = await mcp.call_tool('synthesize_answer', input)
     """
     prompt = f"""User question: {input.query}\nHere is the evidence:\n{input.evidence}\n\nPlease answer the user's question in your own words, using the information above. If you don't know, say so."""
     try:

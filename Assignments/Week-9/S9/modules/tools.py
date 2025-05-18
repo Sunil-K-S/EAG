@@ -14,6 +14,7 @@ def summarize_tools(tools: List[Any]) -> str:
     """
     Generate a string summary of tools for LLM prompt injection.
     Format: "- tool_name: description"
+    Always show the tool description, including any warnings.
     """
     return "\n".join(
         f"- {tool.name}: {getattr(tool, 'description', 'No description provided.')}"
@@ -25,11 +26,17 @@ def filter_tools_by_hint(tools: List[Any], hint: Optional[str] = None) -> List[A
     """
     If tool_hint is provided (e.g., 'search_documents'),
     try to match it exactly or fuzzily with available tool names.
+    Also, if the hint is 'summarize', 'summary', or 'synthesis', match 'synthesize_answer' if present.
     """
     if not hint:
         return tools
 
     hint_lower = hint.lower()
+    # Alias support for summarization/synthesis
+    if hint_lower in {"summarize", "summary", "synthesis"}:
+        synth_tools = [tool for tool in tools if tool.name == "synthesize_answer"]
+        if synth_tools:
+            return synth_tools
     filtered = [tool for tool in tools if hint_lower in tool.name.lower()]
     return filtered if filtered else tools
 

@@ -264,7 +264,7 @@ async def download_raw_html_from_url(input: UrlInput, ctx: Context) -> str:
 
 @mcp.tool()
 async def duckduckgo_search_selenium(input: SearchInput, ctx: Context) -> str:
-    """Search DuckDuckGo using Selenium (headless Chrome). Usage: input={"input": {"query": "Don Tapscott", "max_results": 5} } result = await mcp.call_tool('duckduckgo_search_selenium', input)"""
+    """⚠️ SLOW/UNRELIABLE: Use only if specifically required. Prefer duckduckgo_search_results for general web search.\nSearch DuckDuckGo using Selenium (headless Chrome). Usage: input={"input": {"query": "Don Tapscott", "max_results": 5} } result = await mcp.call_tool('duckduckgo_search_selenium', input)"""
     query = input.query
     max_results = getattr(input, 'max_results', 5)
 
@@ -302,7 +302,7 @@ async def duckduckgo_search_selenium(input: SearchInput, ctx: Context) -> str:
 
 @mcp.tool()
 async def duckduckgo_search_and_fetch(input: SearchInput, ctx: Context) -> str:
-    """Search DuckDuckGo using Selenium, then fetch and parse the main content of the first result. Usage: input={"input": {"query": "Don Tapscott", "max_results": 5} } result = await mcp.call_tool('duckduckgo_search_and_fetch', input)"""
+    """⚠️ SLOW/UNRELIABLE: Use only if specifically required. Prefer duckduckgo_search_results for general web search.\nSearch DuckDuckGo using Selenium, then fetch and parse the main content of the first result. Usage: input={"input": {"query": "Don Tapscott", "max_results": 5} } result = await mcp.call_tool('duckduckgo_search_and_fetch', input)"""
     query = input.query
     max_results = getattr(input, 'max_results', 5)
 
