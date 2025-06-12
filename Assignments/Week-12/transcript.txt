@@ -1,0 +1,704 @@
+EAG V1 Session - 2025/05/24 11:29 GMT+05:30 - Transcript
+Attendees
+abhishek iyer, adit doshi, Alok Chauhan, Amit Kaul (Amit), amitabh gupta, Anant Agrawal, Aravindkumar V, Arnab, Ashish Sethi, Atul Bhole, avinash agarwal, Avishek Banerjee, Balaguru Gupta, Balaji A, Bharat Bodkhe, Bikash Bhoi, Chandrahaas Jasti, Chanthu, chay nandam, chirag, Christopher Rozario, Deepika K, devesh dashore, Dhanush Pittala, Ganeshkumar Chandrasekaran, Gaurav Mamgain, Gokulramesh Dhanasekar, Hemanth Reddy, Himank Jain, kamal bandaru, Krupal Joshi, Mahendra ch, Manikandan Kaliyaperumal, Manjunath Yelipeta, Milind Chawre, Minakshi Mathpal, Mohan babu, Monimoy Purkayastha, Mrunmayee Belhe, Namrata Nerurkar, Narendra Kalekar, Neelmani Mishra, Neeresh Kumar Jain, Nihar Kanungo, Nikhil Shrimali, Nikita Virulkar, Nithin G, Palli Srinivas, Paurnima Chavan, Pavan Kota, Peeyush Singhal, Piyush Grover, Pradeep Kathula, Prasad Mhatre, Prataprao Patil, Pravin Gadekar, Pritam De, Priye Prabhakar, RAHUL TYAGI, raja gopal, ram kashyap, Ravi vaishnav, Rohit Singh, Saish Shetty, Sajna Shetty, Sanjana Tule, Santosh Pandey, Sarada Sravanti Vadlapatla, Satish Kumar, shariq farhan, Shishir Maharaj, Shiv Dutta, SHIVANSH YADAV, Shivanshu Thapliyal, SHIVRANJAN KOLVANKAR, Shreyash Pokale, Sindiri Kumar, Siva Sankar A, Smita Sasindran, snehashis Panigrahi, Soma Korada, Spandan Pan, Sri Ramya Toleti, srikanth nandipati, Srinivasan Govindaraj, Stenin N P, Subramanya R, Sunil Jakkaraju, sunil ks, The Admin, Vaidya Aiyer, Vamsi K, Vibi Kumar, Vikas Gupta, Vinay Avina, Vinayak Bandekar, Vinayakumar Savadattimath, Vivan Dsouza, Yadunandan L H
+
+Transcript
+00:05:00
+The Admin: Good morning everyone. If you can hear me, just say hello.
+
+Krupal Joshi: Hello.
+
+Rohit Singh: Hello.
+
+Vikas Gupta: And when
+
+The Admin: Okay, you see the screen?
+
+Shiv Dutta: Use it.
+
+The Admin: Sorry for this a bit of noise that might be coming from the back side.
+
+The Admin: as nice transmission as possible and trying to speak as close as possible to the mic. Also today we actually have a very major update with respect to the library and if you actually notice here we are here and there's so much that we can cover but I'm actually going to skip that for the last end of the session and make sure that you're getting most of the voices freely. Oops.
+
+00:10:00
+The Admin: Okay, just disconnect and join me. One second.
+
+The Admin: Okay, voice search better now.
+
+Krupal Joshi: Yes, it is.
+
+Shiv Dutta: This
+
+Nikhil Shrimali: Estron.
+
+The Admin: All right, some reason Google just keeps taking some secondary mic on the camera. Okay, so this is a major upgrade and there's a lot that we can cover, but I'm going to focus only on the browser agent part and there's a lot of code that has changed that is going to be left at the notes for you to read, but I'm going to touch upon most of the important parts that may be there and yeah, let's see where we are. So today we're going to focus on the browser agent part. We have built an architecture which is now graph based. It has really good memory. it does initial search into the graph also to make sure that question if it is answered it's already there. And we implemented good amount of rag as well.
+
+The Admin: And most importantly the framework of searching something or do a flow is actually inside a graph itself which means that we can leave end points and come back to them in future which is very important from making a researchbased agent. So there's a lot of architecture evolution that has happened but as I said I'm going to directly jump after the session section 9. So let me just jump. You'll understand why because there's a lot that has upgraded but I'm not going to touch that unless I finish the main topic of the session which is going to be
+
+The Admin: the browser agent. Okay, restra stuff that is on top is literally the update on the code side. I just don't want to share a code with you and say that okay deal with it. So that's why I've written that exhaustive summary for you to understand what has happened and what has changed. So is literally a clone of browser use and browser use is a very interesting library that's there.
+
+The Admin: browser use is heavily integrated with lang chain heavily integrated in the way that they want you to use it and that's the reason that I have to work a lot on this 100 hours has been spent on just cleaning this up to make sure that this is not dependent on lang chain and doesn't do stuff which we don't want we're going to talk about some of the internals of browser use but that's where we have focused on now what we're also going to be doing is whatever updates that happen here for example there's
+
+The Admin: on our course some update has happened in browser use. We're going to be copying that and making sure that is available in our report. That's a manual work that we have to do but we going to be doing that to make sure that we are as close as possible to this particular library because they have done a lot of work in maintaining it. browser use has these main folders that are there and you'll see there's an agent, there's a browser, there's a controller, then there's a DOM and telemetry essentially takes care of all the communication that happens between different things.
+
+The Admin: DOM is where your HTML code is actually processed and passed and made into a readable format. And then we have Controller is something that essentially takes care of that DOM and converts takes some of the features that are available inside and converts them into action. For example, click a button or go to that URL or take a screenshot or convert this into PDF, Or enter that particular text box and enter some text. All of that happens in the controller. Then we have a browser is the one which actually opens a browser. Right now we are using Chrome browser and it's going to open a new state new different browser compared to what is installed on your system and that happens in the back end by something as playright is what browser you're using and we are also using that and agent Agent is where your lang chain and lama and whatever interaction going to happen that will happen directly inside here. So we had to remove it which means that we had to strongly decouple it with lot of different files that are there.
+
+00:15:00
+The Admin: We are not going to be ever touching the DOM is the most complex thing. I've tried to write it myself earlier also and I failed miserably because there's a big long 5,000 line long JavaScript file that reads the browser page and converts that into interesting elements. Now we have made a lot of upgrades on top of browser use in last six seven days and those upgrades are to make sure that the output that we are actually providing back is LM friendly and that's where most of the work has gone. Now that is required because when we access a browser we need to make sure that we are getting good insight into what this browser page is all about. next session is going to be on compute use the main difference in browser use and computer use is the browser use can work blindly. If you feed for example the page that we're looking at right now to a browser agent it can work but in case of computer use there is no way that we can actually extract these elements. let me give you an idea.
+
+The Admin: I picked my own website for this. here we are seeing some text animation. We have some buttons right we have double button here when we scroll. Then we have some text mentioned here. Then we have the floating icons and all of them we have some URL on the bottom as you can see right now here right then we have some slider views some videos some text that keeps on changing and that is based on JavaScript and these are not available by the way you can't download what happened just here 1600 scans for example and then you have these tabs on top of that you have tabs very very difficult to scan and extract and finally you have the contact us page where you have again some lot of stuff mentioned here but when
+
+The Admin: you extract these stuff. Believe me, you'll not be able to extract for example. What is this thing compared to the whole page? So that's why the whole page has to be given back to an LRM. What we're talking about is what we want browser agent for that first of all, we need a browser agent to do a lot of animated stuff for us. You wanted to go online, fill a form for us, do us do some research, probably track different things, understand a web page, figure out how can it book flights for me. For that, it has to take information from me and put it back into the URL. So, it has to identify those elements, right? And browser use library is the one that actually helps identify those elements. It is built on top of another library that is actually doing that work. Browser use integrated that library to be LM friendly, but I found it to be not LLM friendly. So, we have to rewrite it to make sure that can understand it.
+
+The Admin: that moment you're done with the course you can directly start using browser use but that means you're married to lang chain and very very heavily coupled with how lang chain internally handles amama and other stuff I didn't want to do any of that okay browser agent is a wrapper around a browser automation right when we say browser automation we're talking about opening a URL maintaining that state understanding what is there on page if there's a form which needs to be filled in that fill that form click the submit button see that you have actually submitted a form correctly or not take that feedback back and give it to a user. Right? That's the whole browser automation part we're talking about. It needs to be semantically aware of what is there on the page. It has to be multimodel which means it should be able to take images. Right now we working the whole browser agent that we have made provides images as well but we are not accessing them. We're not working with them as of now because we want to focus on how can we work without images. Moment we have images life is going to be actually slightly easier. Now we should be able to see the page like a user. That is very very important.
+
+The Admin: The default output of browser use library is bad. Are we clear? here's a library and this is our library and the way we have structured is that now we have added this browser MCP. So the whole browser use for us is sitting inside that and everything inside the agent the dumps the MCP utils and test is written by us. All of these files that you see what we are not touching is browser controller DOM these we are never going to touch but agent is where our stuff is sitting. dumps is that I made to make sure that we can analyze some of the outputs that are there.
+
+The Admin: And now let's see what's the kind of output that we actually get from yes this is the output that we get from browser use I wanted to look at it and no this is not even that actually I probably deleted it so many times that I don't have its actual output it's bad these are our outputs which we have env enhanced in a lot much better way all of these are out I'll take you through that step okay so essentially There's no text.
+
+Amit Kaul (Amit): No, don't say that. What I'm saying
+
+The Admin: I'll show it to you. That's what I said. So, what you're going to get out from browser use is for example, let's go back to this page and let's focus on top itself. So, we do control. So, you see about this product, the services, team, pricing, contact. You're going to get and this is also an icon, So you're going to get zero observance and link then you're going to get one then you're going to get home and then you're going to get link then you're get going to get two you're going to get about and you're going to get link right then products and services are going to be skipped because that's hover it's very difficult to pass them and they are also working on it I also tried to work on it right now in our case we can at least extract product and services
+
+00:20:00
+The Admin: our whole link and we're going to be throwing a warning that this is a hover link. You may want to do something about it. Then you're going to get so this is 0 1 2 3 4 5 6 7. You're going to get 5 6 7 8 9. You're not going to get any of this text. So what browser use gives you is the links that are there and the fields that are there. And moment I show it to you, you'll understand immediately what we're talking about. In fact, why don't we run it? this repo I'm just fixing because I have to share this with you. So this is S12. I made all my code in S11A with a proper git. So I can extract that. And that's this library. just Close this. And So first of all we had to move to SSE because we're talking about a browser.
+
+The Admin: That's why the assignment I given you earlier was also SSC to make one SSE to understand how complex it is and how do we deal with it. Now SSC is a continuous streaming format. If you don't use SSC and use stdio that would mean that we open a contact we work with it and it closes which means issue a command to open a browser let's say open a tab it will open a tab then you will get the command back it will close the browser and then you get to say scan it by the time browser already gone. Yes. So let's start with our SVDIO and see what exactly are we talking about? What is it? Okay. So our server is available on this. So let's go there. Okay.
+
+The Admin: configuration. Make sure that this is not 10 seconds because now we're dealing with browsers. You have to make sure that you're giving enough time for things to start. I'm going to click connect. Okay, it's connected now. And as usual, we're getting the same tools. let's go to tool and get a list of tools. These are the tools that are available to us. Open tab. So an LM can issue a command of opening a tab. Now we have go to URL also. And we have open tab also. Now this is one unstability I found in the browser use also and I'm following exactly what to do. We're going to be opening a browser first and then you're going to open a tab and in that tab you're going to be opening a URL. You will not assume that I will directly open a browser and the browser will directly go to a particular page. There's a bit of unstability installed there because it wants the chrome to be open properly and then open because we're doing automated stuff most of the time you need to prefer open tab. Then we have go back which means I can go back to wherever I am.
+
+The Admin: if you're a Google search directly click element by index that's what I meant now let's start with open tab and I've changed this particular format also because I hate adding again and again that this is input so I hate doing this basically got my point then it's not input it's actually URL so I hated that so I just fix that and I don't need to follow any format I'm just going to say go to sneakers now on browser use this is going to fail because on browser use you have to enter https col www.
+
+The Admin: I fix at least this particle path. So I don't have to enter that. And I'm going to say Now it's going to open a browser on my left screen. So I'm going to be Here is a browser tab that is open. Are we clear? So that command takes us here. let's break this and we'll do something here and something will happen on that side. And all right. So you see this zero and other stuff. Let me use control to minus on this. So you see the zero 1 2 3 4. That's the element I was talking about. These are the things that we'll have playright scan for us and give it back to us. Now this output is heavily customized. I've customized this output.
+
+The Admin: Generally what was happening in the browser use is that you ask it to open a page, it opens a page and then nothing. But I realized that that's not a right strategy. We should be able to send some data back. So I've made this particular stuff and I'm going to copy that and open it and show it to you what exactly we have made. what do you see? We get some information back. We open a new tab on HTTPS. these are interactive. So I'm directly pushing the interactive elements. We have a navigation bar and navigation bar we have these icons like home and other stuff right home about product etc etc. Now you see three and four are again missing. They're going to be at the bottom where we're going to say that there are link and we probably might not be able to see them. Here's the form here the button three product item not implemented yet. So we're providing a proper feedback to the element that if you want to open that that probably have to go and click there. I'm going to click also. So don't worry.
+
+00:25:00
+The Admin: Now we also issuing We're also telling which command it needs to actually open execute that particular action. So here you're going to see we have different kind of actions and it's very similar to how you've been using MCT. So we have action, click by index and let's see what else do we have input text right? So other one is input text. Similarly you'll have drop down and other stuff upload files submit. Those are some things that are possible. So that's the output that we are giving. Now this is also not the output that I have liked. The reason is because right now I'm just sending the interactive elements which means that I have to send a screenshot of my web page also for it to understand what's happening. The better format I found is a mixture of what I did on what we did here what we just saw and a very beautiful passible output and that is what is there in the dump which is somewhere over here inside JSON output.
+
+The Admin: This is the output I liked and it's right now chopped because on MCP dev channel we don't get out everything but now if I show you what exactly I personally want to send and reason I'm sharing this with you is because you might end up using browser outside or you might want to write your own. So I'm sending content It's very important for me to actually send the content. this is how I am describing my website is a type because observance and etc. is a type logo was there. Then these are the interactive elements that are there. Navigation bar there's a home. There's click and providing every single detail about this website including the headlines and the You can see that we have some text here also. And we don't see this is the human readable format.
+
+The Admin: Earlier I was sending markdown and markdown is also shared but markdown sometimes works sometime it doesn't work and I don't know how do I tell which element it is I worked on adding the elements here that let me send the ID of that click also but everything becomes very ugly it's human readable of course but then it's not readable so I wanted something in between which is human readable also JSON is not as beautiful as mark but it's really beautifully ingestible by our LM so that's the kind of output that we are sending coming back
+
+The Admin: do this. let's say you want to click on the home button. the way our element is supposed to do that is by basically click element by index. We go there you see index the command that we are going to issue This is the command that element has to issue. Then the index number one right exactly how we've been using other elements. Let me click on let's say seven. You're going to see it automates and takes us to page number seven.
+
+The Admin: another thing which was not missing from browser use was that once we do it, I have to refresh the DOM. What you just saw is called refreshing a DOM, which is basically scanning everything, making sure that we extract everything and again sending it back. This has saved at least two three different LM routes. I want to appreciate and give me a clap. So, in case of browser issue a command, click on a button and after that it just shows a page.
+
+The Admin: Then you have to say referral the DOM again. I've refreshed it. then you have to issue give me the information that is there on that page. So we said no crap you're not going to reuse it. Our browser agent needs everything. So moment we click on a page if the DOM changes it's going to be sending first of all refreshing automatically extracting really beautiful content and sending that as a response along with whether the last tool was successful or not. So if you see all of that is sort of integrated here. I clicked on the button with the index and it was successful. If you had failed then we're going to get a message fail here. let's look at some other element. we have this 45th.
+
+Amit Kaul (Amit): All you have written This entire dom was completely rewritten by you.
+
+The Admin: No no I shared right the DOM code and all I have touched how are they called and how are they used I've not written any of the processing tool which is required for the browser. After that I've done everything. So I take the Raw analysis This is not done by browser rules also. This is playright code. The creation of these boxes they have also picked it directly from that. What are we doing? We have a browser. Can we extract content from browser? We cannot. So we need a Playright uses its own chrome which own headers which own controls and other stuff. So it can fake user otherwise you're going to get very important. Now playright gives a DOM simple elements.
+
+00:30:00
+The Admin: Browser use sat on top took exactly those raw elements and then gave it to lang chain to be used by openai or google and etc. Now I didn't like that approach at all because the data that we're sending is raw. So I extracted that code which is written on top of playright and wrote my own controllers my own cuts and my own MCV browser to send things that are cleaned up and friendly. So this is the job I've done. here I'm first going to show you the full demo of what is happening and then take hold on to your questions for half an hour times. So we're seeing this 45 here. what if you want to enter a text into that 45.
+
+Minakshi Mathpal: Come on. s***.
+
+The Admin: Let's look at a tool for that. there's input text index number. We're going to enter 45 and we're going to enter a name and we're going to send this person gentleman in that particular box. All right. Now we want some email index is 46. So I want to notice that the problem here is that if I send this image to it can understand at 4647. So we have to send a clean plain image. So I had to send screenshot take screenshot tool again because it was coming with all of this features. So I have to write those controllers. let me change that 46 and a proper email id for this kind of gent which is going to be
+
+The Admin: X president isiSis is.com then run you just entered that you there and what we need to do you wants to subscribe to whatever we doing so click element by index yes what index is that that's 47 what I'm doing right now is exactly what is supposed to be done by your ll right click button with index etc and these are the updates that has happened. one thing I've not written yet is that you should ideally send and this is something that browser U has done. I've not got time. I finished this in the morning 7:00 a.m. and just before I had a five minute extra break because I was still finishing some stuff. ideally, we should be just sending the delta of what has changed, not the whole thing because otherwise we populating. But good part for a good thing about us is that we are not working with a streaming LLM, right? we are working with a stateless LLM.
+
+The Admin: So we have to send the whole thing anyways again. So that's a good thing because if you just send delta that that happened your LM is going to say who subscribed to what. So that's why we have to send the whole thing. there are some other things that are also there. For example, you may want to do a lot of research and go on websites and download some stuff. So the whole safe PDF is sort of written again. So now if I run the tool it save PDF somewhere and that this right now is inside a media outside the folder and in the PDF. So now if this is the PDF that stored and you can set how you want the PDF to be there and so basically manages all links and other stuff. For example, if there's an commentator you can see the links and other things are also active.
+
+The Admin: Similarly, we can take an image also which is going to take a screenshot. here we have option of include overlays. Let's say you want to overlay so you can include that or I want full page tool. Okay, saved. let's go back and see where is it saved. It's going to be again in media and in the screenshots and a full clean. So these are some of the tools that are written and they allow you to do full browser automation. Okay, so that's what browser use was supposed to be doing but it did a really bad work in terms of providing the information back. So we cleaned that up. let's go back to our session page and see what are we saying. So let's go back here. So browser agent for us is just not a wrapper around a browser for automation.
+
+The Admin: It needs to be semantically aware of what kind of information is required for the LLM. So that's the main difference between browser agent and the browser use which is the online library that's there. We need to make sure that it's multimodal available which means that we should be able to send screenshots and PDF and links in the format that is required. We should be able to see the page like a user as just we saw and that is in case we are going to be using gamma which can look at a page and interpret something. You should be able to interpret DOM and accessibility trees also. But if you send all of this data it's going to get confused. That's why we have to write that parser which extracts all the information in the clean JSON and then provide it back. our browser agent needs to remember the state what happened last time and only update on the delta that has happened and report in a markdown structure or JSON. So that's what we have done. the most important thing that we have written is the route part here which is a wrapper on top of how loud it is right now background.
+
+00:35:00
+Amit Kaul (Amit): Thank you.
+
+The Admin: Okay.
+
+The Admin: So, I'm really sorry for that.
+
+Nikhil Shrimali: You can hear some small banging sounds,…
+
+Nikhil Shrimali: but overall it is fine.
+
+The Admin: I've asked them to just stop. So, the main thing that we're going to be controlling is going to be So, here is our studio file that we were running. This is there to make sure that you can test all the functions that we have on the browser in the mode that we looked at. But this file is useless for LLM because if you use this file for LLM it's going to run open a browser go to a particular tab and just close because the connection is lost. We have to maintain the connection and that is where we have to write the main difference between this and that is that we are using SS here and that's there we are using studio but a lot of work had to go in to make sure that we can map the tools. So this is the file that we're going to be using later on. SDIO is something that I made to make sure you're comfortable in seeing.
+
+The Admin: So a lot of tools are designed here but we are also seeing this generic tool handler which is basically allowing us to write our tools somewhere else which is here and then So MCP tools is the main file that we have and here we decide define all of these are pentech stuff to make sure that we're sending the things in the right order. So this is where our get tools is there of course from SSC we call that and we map it but here we have our get tool. So all the tools information what I want properties etc. We take that and on the other side we have this most important thing called handle This handles all the communication between the browser that is coming in. for example we say go back. What is it going to do?
+
+The Admin: It's going to call execute control and go back command to now playrite right through the browser use. So this MCP tool is our wrapper around everything that is there. This is cleanly written to make sure that we can send proper commands and we can expect proper responses also. Now there are some tools that have not implemented yet. For example, this extract content I hated it their extract content is little b*******. I don't like that. So that's why we have written our own which is going to be inside MCP utils. I'm going to take you through that. but there are some Google sheet actions also I've not tested them that's why I've not included them if you just move to the other folders then it will probably start working they have written a full feature for the sheet content select cell get the range of the cells clear cells and something that you can just add if you want this is again a part of automation otherwise it's very difficult to figure out which cell are you on in Google sheets right so the reason I'm showing you this is for you to understand that how will you write some automation if required
+
+The Admin: for a particular website or particular tool. Okay, so that's important. Then in the test, we have some interesting In the basic test, essentially we open a page and redirect somewhere else. And then we have this multi-step test which let's see what does it do and you tell me what do we do here as I told you first thing we do is open the browser open a new tab and that is to make sure that you have open the browser properly and then you're opening a tab. I've tested in hacker news both of them are something they have tested on then we wait for the DOM content to be loaded which means we wait for the website to be loaded otherwise you're going to issue a command and something will change we don't want that after that we get browser session maintained by a playright and…
+
+Minakshi Mathpal: Mr.
+
+The Admin: inside that get state summary that's where the state is there for everything inside the browser that has a DOM that has the HTML links that has extractable content and the ids that you saw those 1 2 3 4 5 6 that you saw not here but earlier that you saw that is coming from the get se summary. Okay. Then we have selector map. It's to basically select one thing or the other or depending on what is it that you want to do? Can you go on mute what do we do? Then we get all the elements. This is the main function that's there.
+
+The Admin: clickable elements to string that converts all the things that can be clicked on a particular website into a string format and that gives you 1 2 3 4 those ids that I told you and here you can include what is it that you want it's a very big output so I've just restricted to 200 because I'm doing a test then these are some of the commands that we can use for example click element this is exactly the command that your element is supposed to produce to do something right so here we're saying click index 44 input text username I just showed you all of that but this mult
+
+00:40:00
+The Admin: test essentially runs in front of learning console. So you can act like the agent yourself. You do not have to go to the P dev server. That's what this multistep is doing. another most important file is a folder is MCP utils. Here we store all the new models that we have to build for the communication to happen. For example, we want a screenshot. do you want a full screen? Do you want to include a screenshot? When we provide a snapshot is the website summary.
+
+The Admin: I should not say summary. It's a extracted text and all the clickable items from basically this thing along with if you want guys are showing you if you want the PNG image also. So this is the model I showed you. this is the enhanced JSON creation file and you can see how big that is. All of this code is required to make sure that we can scan and pass that HTML properly and it needs to work for complex JavaScript websites.
+
+The Admin: Moment I started working on this I realized how bad my own website is because that's why I actually use incorus not because I want to show off but because the code is bad there to make sure that there's things that are broken things that are not user friendly it's definitely not friendly that's why I picked it up and it's really really interesting how it worked out okay then this is a page to markdown works well compared to markdown also I like what output this is giving for example there's an output here in the dump and not store it as this is the output. And as I was telling you, when JavaScript is animating those numbers from 0 to,600, you will not get that element. Fortunately, we wrote something at the bottom also. So, we got that. It was getting images, but bad images. So, I removed that.
+
+The Admin: And here you can see that it's publishing every single country that exists because we are scanning the project we are scanning the form. So these are some of the issues that you can't just get rid of So you need to make sure that you understand this and then along with that you work. So that's the output of markdown or this particular file. then you have utils. this is again a massive file. This is the wrapper that we needed. This is where all the function is actually stored. You can see that ensure that the browser is actually awake when you're talking to it. ensure that we are taking the action and converting into format and then we are providing back in the action model which is a parenting model so everything and okay and sometimes I was adding websites like www not that so move that why I like to provide right so I asked our perception that visit y combinator and give it a use so it took this URL
+
+The Admin: gave it to Decision also took this URL and the whole thing crashed because this thing is not made to handle rough email ids. Browser agents are not made to do that. Your chrome does it for you. They have a logic inside for that. But we have to write that logic also to append that HTTPS and handle it properly for So a lot of stuff how do we categorize forms? How do we make different stuff? This is again a parser and all the tools that are Filter essential elements which are required. So what are those elements that are required? So that's all I'm going to talk about it because this is a very boring code but very very important to extract beautiful content from a website. Maybe browser user implement themselves in future and I will not have to use this particular part. let's go back and see what is it that we are looking at. Okay. So route is essentially handling everything for us.
+
+The Admin: there's something called AX which is accessibility format and playrite has a very beautiful accessibility format conversion for a website. I'll explain what that complicated thing means. if you again go to dump get axe this is the output that we get if you ask playright directly that can you give me the accessibility output of a website and that's beautiful. It doesn't have links and other stuff. It doesn't have the ID of the things we interested in but it actually extracted all the content that we're interested in. It says this a text and it says that integrates all this is something that is human readable. And then we had this text which this is a full text and this is a partial text which basically tells us that these are the icons that are available. So what I've done in enhanced JSON essentially is a mixture of get axe and dump false which means that give me everything and made it into something like this.
+
+The Admin: So that's what I have done and that's a format that I think is much better compared to either just get access or just using the clickable elements. So our router that we have we have in the browser use or our browser agent is a real-time session orchestrator. you can handle different browsers different tabs if you can follow that if you can track those ids. So we introduced this new tool called generic tool handle which basically is L&M agnostic and provides the output in such a way that now you can connect it to open AI or lang chain also. So that's one thing that's there. Then second we have this route open tab is noiseless basically so you are allowed to I not say any because any will break it most of the way we add URLs. So we can handle that.
+
+00:45:00
+The Admin: Then we get enhanced page structure as I explained. It merges the DOM which is those number. The axe tree which I showed you which actually extracts the text and provides to the user and interactive elements which is that okay this number is one but how do we interact with it? it's a input text or it's a button. So our get enhance based structure gets you everything. and it actually goes deep also. So if you have something nested like ink website there's a lot of nested things inside it basically goes through all of that and exacts content properly. very useful for LM problems very useful for UI summarization and full automation also then we have this get comprehensive markdown it obviously provides you the output in the markdown format right so this one gives you a JSON kind of struct structure this one gives you a markdown conver structure then we have u save PDF overlay free or with overlay depending on what you want I think most of the time we don't want overlays if you want overlays we can use PNG let me show you how the PNG overlay would look
+
+The Admin: Okay, I think I closed it. Okay, I'll show it to you. Then we have take screenshot. the default behavior in browser is to send a B 64 image in the binary format. That's huge. If you were to send that to RLM directly, we're going to crash. But because they're using lang chain they are sending base 64 because that's what JSON can do. They're handling they're catching that and then after that they're converting that in image and then sending to LM. We're not doing it in our case. Our LM just saves the copy at a particular location and we just pass on that location to the agent if required. So if agent wants it can read that web page or read that PDF or PNG and send it. So we are not handling B 64 because that was breaking that will break a lot of stuff unless we are careful.
+
+The Admin: And of course if you want B 64 you can just enable it. Then we get interactive elements gets all the elements and we are filtering it by hidden overlay repeated elements. Making sure that we have proper tag for that role for that label for that and index position. Very very important. Then we have friendly debugging. So you can actually debug yourself. You don't have to open SSS connection and only work with I already explained. Then we have persistent SSC back end. This was very important to write this not Browser use does not have anything related to MCP at all. Now I took a lot of help from these two libraries. Here is one library and here's another library to understand how do I write my own.
+
+The Admin: And both of them are not directly built for us because they still have the LLM also integrated inside that but clean understanding of how it can be done and finally we ended up with this kind of approach and I'm not using starlet they were using starlet to ease everything but I found that that was actually complicating my code. So we are keeping things very simple. Just to explain what I mean is let us go inside here and show you the server they're using starlet applications both the guys but I found that not required we can handle everything that we need by the inbuilt tools that we have so that's why we kept it very simple
+
+The Admin: how does the agentic flow for browser use would look like right now? and this is something that is required. That's why SSE was required and that is why it was part of the assignment earlier also. You need to be able to open a page. You need to perceive what is happening there. you need to decide on what to do which can be something like a click and then you want to rerun the perception. Now this is our current pipeline that is really really bad from long-term perspective.
+
+The Admin: I'll explain why but this at least has to happen right now right so we open a page we describe it we choose it we click something we reate it we summarize all this action has to happen continuously one after the other but there are breaks in between everything is stateless for us that means somebody has to maintain that state and that's where the SSE comes in and that's why stdi is also there just replace the thing in the profile in the yaml file and you're going to see it just crashes it just can't work okay so what we've done in the difference between browser use and browser agent our library is this. Essentially here we're doing scraping only. Here we are doing DOM axe and road fusion. It provides screenshots in 64. We provide PGs with caption. It has a static session which you can maintain and you have to maintain the session. in our case we have SSC live session. This is something that we have added completely from scratch. It's a oneshot logic.
+
+00:50:00
+The Admin: In our case, we have a multi-turn adaptive tooling which means you can go from one action to other and other and you can have a pause in between because that's the way we are working right in case it was working with lang chain then the lang get the output same model can do it now is none element input in our case is a structure JSON and a markdown summary so you can decide what exactly we want okay why we needed a dedicated router we needed it because we want something that allows
+
+The Admin: analyze a web page semantically figure out the data in one shot something that a rack can summarize and a multi-tool planning can have a strategy on top of it directly in the step one that's why we have to write this whole route thing now just to give you some example if you don't write this route thing then let's say we give a task fill this form and submit it will just fail because need a persistent memory somebody at the back end to handle the state of the browser compare
+
+The Admin: iPhone models from multiple sites requires tab switching and multi-pace summarization. There's something that again we have to Download all the PDFs from this particular URL. Can't look to dynamic elements without UI understanding and research flights and summaries. There's something that you need to understand what is happening on the page because it's very very cluttered and that's why we had to introduce a dedicated router. Okay, I explained same thing. Okay, this is again going back to the last session.
+
+The Admin: We have these mods. We have a retrieval engine. Then we have a semantic parser. Then we have a knowledge graph. Then we have multimodel injector. Then we have task planner. then compliance checker output. These are some of the things that we discussed in last session. And this is the role the browser agent is going to Trigger the IS Pass the UI Click map pages or entities with Capture images or screenshots. OCR text captions and generate clicks and so on and so on. Browser agent is actually one of the most important agent that is required. Right. And that's why we have directly integrated inside our library and you can use it as you want. the integration right now is very simple. What I have done and your assignment is slightly different. the integration plan for the assignment or for the next step basically is we have a perception, we have a decision, we have a summarizer.
+
+The Admin: I'm just going to show you that I can ask my perception to open a website and do something but your task your assignment is to make sure that you have a separate browser agent and you change the prompt for your perception in such a way that perception understand that this is something I should not to send to decision.
+
+Deepika K: Can't hear you, Rohan.
+
+The Admin: Yeah, hold on for a second. I'm seeing my network is lost.
+
+00:55:00
+The Admin: Can you hear me and see the screen All Something happened. Browser agent may be coming into picture. So your task is to make sure that you have a separate browser agent and it can do all the stuff that is required to be done. And in future we're going to be building something like this. So I've left it as a note for myself as well. And Okay. Now I'm going to show you some demo and then cover the content that is there on top. let's go back here and see what I'm saying. Yes, we want that. But before we do anything, we going to be running a main here connection. I need to close this. Make sure it's closed.
+
+The Admin: And this is what nothing clear also good and go back make sure our thing is not running and sequence center is also not running all these are things that come into picture and make our life miserable. All right now let's run it. So first thing we need to do is to make sure that our server is running which is the SSC server. So now we need to make sure that running our agent. So I've showed both the example. I've integrated by the way that's also an upgrade in the multi-tool. We can handle both S2 stdio and sec agents at the same time. Okay.
+
+The Admin: What should we do? okay. Is it? And let's see what it does. It opens a browser probably with my other window. I'm going to drag it here. It did. Yeah, I've not fixed this part. Executtor shows empty, but it's got detail.
+
+The Admin: Okay, unable to retrieve information about incas. the website could not be accessed after passing multiple attempts. Now that again has happened because it's using that new tab, right? So what I need to do basically so I kept it there show you that that's problematic in browser use. So probably I'm just going to throw that thing away so it can only open a tab.
+
+The Admin: What do you think, And if you extend it of course we can fill forms and other things that are required by doing all of this. But the problem in the current structure is that if you have figured it out also is that I'm go to this particular contact page and fill a form right and that form has multiple look at the number of fields that are there on this website. Adit I'm sorry I know I only made it but look at the number of fields that are there. Right?
+
+01:00:00
+The Admin: We have first last name, pin code, phone number, organization, email ID, area to search, And blah blah long fields that are there. And if I ask in the current format that why don't you fill it up unless our decision decides to do all at the same time aggressively. It's going to first fill this then going to send to summarize sorry to perception ask sir do you think I'm doing right? Perception going to say yes you're doing right. Then it's going to come back and fill it and then again going to go back and say hey sir do you think I'm doing it right? Yes you're doing it right. Then you're going to go back here. You're going to understand how many steps we need for each of it 2 4 6 8 10 12 and so on. We don't want any of that. So your task is to make sure a browser agent separately just like the summarizer that we have made which fetches the content that we have we are sending. If you want you can send the extended JSON directly and I think I didn't get time to implement that that's why it's not there.
+
+The Admin: I will be integrating directly the extended JSON that at the first go itself it knows what all it can interact with. Then it has everything to summarize essentially and everything to fill in itself right so it looks at all the stuff and probably you can populate a file which has your last name pin code etc takes data from there issues all the commands for the form filling at the same time and just click submit let me see if I can actually this contact right so I'm going to copy that close it and see how many steps it takes right
+
+The Admin: Maybe my problem is bad.
+
+The Admin: I think this was element number 45 something. Okay. Let's see what it does. And I'm sure it's going to fail. So, open HTTPS in a new tab and shown and my email id in the name email field and click submit.
+
+The Admin: My doubt is because there are two names and two email ids. I'm not sure which one it's going to pick. And you can see it's actually picking one element at once and it failed also. That is exactly the reason that we have to make sure the task was to open a contact the page was actually open to fill the forms repeat key error in the task that could not be completed. Key error I'm not sure why. Let's look at the code.
+
+The Admin: It did a key error zero. Get ID. It made a mistake here.
+
+Minakshi Mathpal: So maybe this zero doesn't exist like element 1 a
+
+The Admin: Yeah, the prompt has not changed by the way. Yeah. So, those are the things that you have to change, I've not prompt everything exists and that's all those things are already checked but it's not been informed that it's getting back from the tool is the right ID. let us see what exactly are we getting back and if you remember then in the memory in the session logs in today's state which is 24 we are going to see exactly what details are being sent back and if you see here
+
+01:05:00
+The Admin: You just need to execute assembly directly. So you can go to perception. the return is not picked properly. Probably that's a bug that probably I need to fix. You're supposed to pick up CC return to no return will defend. Where are the returns?
+
+The Admin: Okay, it's a book. Then there's one more assignment for H it has to fetch data how do I know that the ids are correct? All right.
+
+Minakshi Mathpal: So you said the playright will be returning all those ids when the session gets started.
+
+The Admin: it's not in the memory right now which means that the data that is coming back from the browser agent we are not storing it here so I think that's something that we have to fix we've not told our code right those are exactly the things that you have to fix right What is happening right now? What do you see here? Click element by index. Right? And we are not storing the information that is coming back. Let's try that part. So C. Okay.
+
+01:10:00
+The Admin: I hope from this you'll understand that what is it that you have to work on what is the meaning of the next And that open successfully was not start.
+
+The Admin: So main task for you when you make this browser agent make sure that you're informing it that every time it interacts with the web page it's going to get the state feedback and it has to store that state in the memory and then use it. That's the major part of assignment. So go to his website, click on a demo button informed decision that whenever it calls any tool, it's going to be immediately returning the browser state which will have the ids for the buttons and things it can track with. So it will have to save them for the future use. let's see what the code decision ends up making. If it fails there then we definitely can't use it. Yeah, we got a state perfect browser which is this one. Now the whole browser state is also there in the executed result.
+
+The Admin: You can remember the earlier it was doing nothing. Now it Perception is going to come back and say awaiting click demo and let's see it click some demo or not go to decision. It says yes click element by 8 works and our demo page actually just contact So you can see that okay maybe now it will 45 47 okay let's see can you now enter why should I only get widget sheet and I should not have sent off sorry what happens
+
+The Admin: No, it's not the correct ID is sticking. Yeah, I should not press enter. I'll take questions in some time please.
+
+Minakshi Mathpal: So Rohan suppose we share this with any
+
+The Admin: I need to finish off the demo We're just five minutes from taking all the questions.
+
+01:15:00
+The Admin: All right, go to the contact page.
+
+The Admin: All By the way, for all of this to work, I had to make sure that our trials are not increased to five because we are working with decision lot. It's going to look at all the stuff again and again the wrong code. Didn't make the right code. It will not get anything. Run this time. Interactive elements. Okay, got that.
+
+The Admin: perception also said something decision. Yeah. So that's something that's completely linked to email address. Did you No. Hit are you happy you forgot to click on subscribe.
+
+adit doshi: Yes, sir.
+
+The Admin:
+
+The Admin: By the way, I've never done this. I've finished the code at 4 in the morning and I'm doing it Ad is successfully subscribed for his own website. All right. Now we can rest and now I can take some questions. So what I want to tell you right now you can see that for these things to happen you can see how many times we have to go through you can see root is our perception then code and in between we have perception many times for this to happen we have to talk to 10 times and that is something that we have to fix using the browser agent you have to make sure that perception understands that this is a browser related query issues the command to the browser agent directly
+
+The Admin: and you need to make your browser agent inside anywhere you want. Basically browser MCP can be called and the browser agent looks at the whole page understand that it needs to do some things. For example, keep the index. For example, we wasted one call here. If our browser agent had not just opened page randomly and stored here, if it had stored a variable here, then it would have access to everything, right?
+
+The Admin: do that and make sure that it should take literally open the web page you get everything fill in the name and email address and click subscribe at the same time two steps and of course you have to go back to the perception to tell perception that I've done and the perception is still going to go to summarize so I'm not going to ask you to fix that part because that is something that I'm going to be taking care in my action items which are right now some of the things that I need to
+
+The Admin: fix for example this is to list that I maintain I don't know what is this graph of memory is something that I still have to fix perception jump it's a very very important step that I'm still working on perception jump is basically asking things to jump or maybe writing a code for browser use or decision and hear me out writing a test code for decision or browser use or browser agent and if a test is completed
+
+The Admin: then things don't come back to perception right it's like SMSing or updating some sort of state where you do not have to to go back to perception so I'm working on that particular part if I can fix it then we're going to reduce our LM cost by half right so what I'm saying is that perception is a command to decision it for example calcate 4 plus 4 right now perception knows that it's going to be eight but it's not allowed to conclude so decision writes a code exe goes to execution it becomes eight then goes back and then perception says yes done
+
+The Admin: Right now also what happened if you think about it what happened here all one okay go to decision decision code complete I open the browser yes sir okay now scan for the name and email address you got a name and email address I got it okay fill it I filled it okay did you click summarize no you did not click summarize okay summarize and then rest of stuff you don't want all of that to and fro and that is not your assignment by the way that is a perception skip I'm talking about where the perception issues a particular chunk of code or some sort of logic which looks at a decision and execution's output and says yes done I do not need to go back to perception for permission again it's like a PA to perception that's something I'm working on but that's going to reduce the call in half but your step is to basically reduce all of this by a lot okay now we're open to questions so let's go with push
+
+01:20:00
+Piyush Grover: So Rohan you mentioned that when the link is clicked the dome is refreshed and we get the summary. So in case of not dome refresh but let's say the dome is updated or
+
+The Admin: One, one,…
+
+The Admin: one second. Distance calls are So if you see what is happening I want you to understand from the code perspective we just made our connections here and then we have run our server which is going to come back to this particular page sorry the question I'll find the piece of code
+
+The Admin: handling. I have no idea.
+
+Piyush Grover: Yeah. …
+
+Piyush Grover: so the idea was like how do we know let's say in case of react websites where the DOM is not refreshed but the content is updated through JavaScript or the state changed. So for generic website how do we know that the content is
+
+The Admin: I have written it for navigation items and whenever we have success items. Now you can see what playright is doing. So if playright can do it then we are already doing playrite is not doing it then we are not doing it because browser use has not written anything on top of play but I think they're handling it automatically that's why they have a cache something called the cache for here you can see cash clickable element items…
+
+The Admin: but they're here they're only focusing on the cache items cash element hashes of last time so moment something changes it again scans and…
+
+Piyush Grover: …
+
+Piyush Grover: what are cache items like element hashes? okay.
+
+The Admin: keeps it updated.
+
+Piyush Grover: Okay. Yeah, makes sense. I think that should do. Okay.
+
+The Admin: And that's a playright feature. Okay. Not sure.
+
+Minakshi Mathpal: So Rohan so this basically is what a user a human would do with a website. This agent is doing that. this is one thing just for the affirmation. so suppose if I share this with a seasuit guy you see why he would write such a long prompt do this subscribe when he just simply go to the website has option of writing the names tap tap goes to the multiple sections and click the subscribe button and get it done.
+
+Minakshi Mathpal: So here he has to write the complete prompt details everything like where it fits better solutions.
+
+The Admin: the answer is on your page when you want to do a research…
+
+The Admin: which company do you work in okay let's say you want to solve a particular problem and you want to see what your competitors are doing and you want to scan the whole website create a DOM and create a report. Do you understand how much time that's going to take? here you just issue a command and come back tomorrow morning and everything is well structured and given back to for example simple in fact you were there in the last EVA right session someone was talking about just to fill a form for job portal is nonsense here…
+
+Minakshi Mathpal: Mhm. Yeah.
+
+The Admin: what you can do you can upload your CV to your agent and say that go to the website and fill my form you will understand contextually everything and goes step his assignment is already solved by this session by the build that already.
+
+Minakshi Mathpal: But then we'll have to have that tool which reads the resume and extracts all those okay so this becomes use case specific…
+
+The Admin: We already built the extractor PDF in the RA. We have already added it. All the tools are already there.
+
+Minakshi Mathpal: then it cannot be generalized
+
+The Admin: Yeah. If you are reading the screen, you're talking exactly opposite of what I'm talking about. Our browser use helps us in making a retrieval engine,…
+
+The Admin: semantic passer, knowledge graph, multimodal injust, task planner, reasoning agent, compliance, output genator, strategy memory and critic group. It becomes a part of all of these things which you may want to make and that ends up making different use cases right from a market analysis to a research writing a search to going on a website and filling a form to filling IT returns that's taken care by this
+
+01:25:00
+Minakshi Mathpal: Okay. Okay…
+
+Minakshi Mathpal: Okay Rohan thank you for this and one last thing so the data which you extracted you showed us dump false and the data which playright extracted so that dump false was in the form of JSON format where we had actions index yeah so that JSON is not mean for the user right it's for the LLM
+
+The Admin: No, no, no, no, not at all. The dump is just literally dump. I had to convert that in All the JSON code are JSON markdown codes.
+
+Minakshi Mathpal: Okay.
+
+The Admin: Yes, this LM automation. Yes. Okay.
+
+Amit Kaul (Amit): Most of the person are captured.
+
+Amit Kaul (Amit): In that case, how will it work?
+
+The Admin: the capture basically you get a DOM…
+
+The Admin: if you get a failure then take the capture send it to your okay I didn't show that part show that I showed you actually why you asking this question if I showed you already if you go to media if you get a screenshot can you see the screenshot of the current screen so you fail then your gma needs to read the capture and build it up
+
+The Admin: And I tried to write every single code that is written here myself. I successfully completed it but then I realized that Google blocking Kora is blocking me and all of the other people are blocking and the reason is there's a lot of unblock code that you have to write to make sure that these websites don't think you are a bot and that is what playright has done and that's why browser is also built on The reason we are using playright is because it takes care of every single thing that is required to simulate a browser, simulate a user and that's why websites are not as harsh to play right compared to you just directly going and opening a website. In fact, you can't even open a website directly on a browser that is not logged in on Google. It's immediately going to throw capture. That's why pay is really really important.
+
+The Admin: Dish no wait the compil okay this is complete that's the browser use has LLM integration via lang chain only browser MCP is pure MCP server for handling a browser right now we have decision right now we have perception and…
+
+devesh dashore: So Rohan browser agent also have So right now Mhm. Okay.
+
+The Admin: summarization you need to make a new folder called browser agent it will have the browser context you will not have.
+
+devesh dashore: And the reason being because it decision is for every step it is again coming to perception that okay I fill this and what browser agent will do it will fill everything in one go after perception right mhm
+
+The Admin: So we are handling everything through code. It has to write a Python code and…
+
+devesh dashore: H. Mhm.
+
+The Admin: has to go to our execution which is sitting inside the action. We have to process the code and everything is going through the code. Whereas just a simple interaction this website that's a ID okay I need to go and click there. So right now we not only have perception decision execution then sorry execution browser then again execution because it's the same loop then it goes to perception that's a loop you're following right now whereas the right group should be perception browser agent and…
+
+devesh dashore: Mhm.
+
+The Admin: browser MCP that's all.
+
+devesh dashore: Mhm. And those two will move.
+
+The Admin: And once exact and…
+
+devesh dashore: Yeah. Yeah.
+
+The Admin: these two will do. So we need to get rid of execution decision browser this loop. Basically that's a bad loop. It worked. You can see that you see what's the kind of prompt I have to write correct now.
+
+devesh dashore: But execution is taking care of MCP, right?
+
+devesh dashore: integrating it with execution is not a bad idea, So browser agent just talk to a execution directly and then there to interact.
+
+The Admin: Because the execution has no LLM and runs real time.
+
+devesh dashore: Okay.
+
+The Admin: In fact if I want to write I'll always use execution because that will keep my code simple but problem is that I have to go through the Python code if I'm talking to execution whereas if you think about here browser agent it does not have to talk through code.
+
+devesh dashore: It will directly just mention that call this function.
+
+The Admin: Yeah. Yes.
+
+devesh dashore: Makes sense.
+
+The Admin: So if you see we have to call this code How will you do it?
+
+devesh dashore: But then Ron, we can automate it, right?
+
+devesh dashore: It can put multiple calls together, And then we can and…
+
+The Admin: Gets you to site that completely right strategy.
+
+devesh dashore: browser agent has LLM. So it can decide, it can write a code that okay, open this and open this and then whatever comes give the results and then execution can just call all this MCP tools in one go.
+
+The Admin: If you want to go ahead, you can go ahead.
+
+devesh dashore: Okay. Mhm.
+
+The Admin: As I told you, I would have followed Python. I would have followed this approach and try to make sure that the code is inside because there I get a lot of access to cleaning stuff up and doing something with it. The problem is that image handling becomes a big trouble when I do something like this.
+
+01:30:00
+devesh dashore: Mhm. Look. Mhm.
+
+The Admin: So I'm myself not decided I would be using action for my browser agent for directly talk because if you see the amount of tokens finally is going to be one amount of tokens I had to generate is something like this whereas in the other case I would have generated this in fact not even this… because I'm scanning that but Okay. Okay.
+
+The Admin:
+
+devesh dashore: Yeah, it will break even.
+
+devesh dashore: So either create a lot of output for a Python code or just give one line. Yeah, makes sense.
+
+Nikhil Shrimali: So Rowan what I understood what we have to do is right now what is happening is so you said a command that you have to fill email address and the name and it is typing the email address coming back and then taking…
+
+Nikhil Shrimali: what is the next section it says okay I have to type name now and then coming back and then says now you have to click button so what you expect us to do is it should all happen in a same loop so let's say we should be sending the steps so you have to first fill name then fill email and then click on button and that is executed in one go on the session. Is it what we expected? Okay.
+
+The Admin: Yes.
+
+The Admin: You can't control it but it should not be 10 seconds as we saw. So a browser agent is a browser specialist. So right now per section we have decision we have summarizer we need to add browser agent to the loop which specializes in all the things that are related to browser. In future when my MCP server wakes up I will not send anything related to browser to decision will directly go to browser because that's the guy who's supposed to work with it. That's the guy who's going to maintain the state. That's the guy who's going to maintain the browser session and remember the tabs and remember the data that came with it.
+
+Nikhil Shrimali: But we still have to go to decision right because decision would create the plan that no first you have…
+
+The Admin: No not that is exactly what I'm saying. You need to make a browser agent that is not decision. you want to rename decision and make it a browser agent and submit assignment. I may not know it but you're not involving decision. Browser agent is a decider itself and…
+
+Nikhil Shrimali: but if we have to go to browser agent we should have steps before right what we need to do. So let's say if we need to extract content.
+
+The Admin: your browser agent needs to make those steps.
+
+Nikhil Shrimali: And let's say we need some output and…
+
+Nikhil Shrimali: then process it internally and then do something outside of browser agent.
+
+Nikhil Shrimali: So then it has to interact with decision again to okay
+
+The Admin: No, then it has to interact with perception that I need this information to be processed.
+
+The Admin: Can you call decision and send me information back or write and own Python code if you're going to be leveraging Python the way we are leveraging it for decision? It's a architectural call that you have to make.
+
+The Admin: That's what I'm saying. The simplest test would be for other by the way do we handle the subscribers or just okay so I'll make a form and…
+
+adit doshi: We do sir. We have
+
+The Admin: then share with all of you guys don't play around with this website a lot then where I'm going to fill I give you such a long form maybe just Google form and yet you have to basically fill that in as few steps as possible that that's the objective essentially right we're trying to autoate a lot of stuff. So I'm going to create a flow for you. I'm very simple website where you go to page one then from the page one you go to page two and from page two you open a form in the form you fill the details and then report back and confirm the data. That's the agent that you have to make.
+
+The Admin: And by the way, if you're not exposed to what browser agents are, then let me share a screen. You can get the audio. That's amazing. can help you build and automate anything. For example, if I say open up my browser and search the web for the latest AI news, what you can see on the left hand side here is it's navigating to google.com with the browser navigate MCP, which is completely free. And you can basically automate anything that you would do on the web using this free MCP.
+
+The Admin: And in the next few minutes, you'll learn how to set up an AI that can browse the web, search for information, and post content automatically. You'll learn the secret way to connect Claude to both your browser and your computer files simultaneously. And you'll discover exactly how to install the extension and configure the MCP server with zero technical knowledge. And yes, this is all working whilst I'm talking directly to you. Imagine having an AI system that navigate websites, build tools, and access your local files. All for free. Watch now to see how I built mine in just a few clicks. Today, I'm going to show you how to basically automate anything. By the way,… whatever he's showing, you can do it today on the code that we have. We have a safe PDF, we have a safe markdown and everything. All you have to do is just command it in such a way. But in our case, it's going to take a lot of steps.
+
+01:35:00
+The Admin:
+
+The Admin:
+
+The Admin: is essentially just going to be using browser. All right. So such things basically
+
+The Admin: Okay, okay,…
+
+Krupal Joshi: So here we can say major use case is for automation right for all this.
+
+The Admin: let's again pause and understand We're using agent to automate a lot of stuff. Now, it can be to automate some sort of retrieval information can be local but it can be outside. It can be on some other somewhere else's website. We want to understand let's say from different events or different news articles what exactly is happening there for that we okay so for example the India Pakistan what has just happened let's say you want to summarize that what is the French media saying so now you need a browser to actually open just a French websites and extract the content from there and do some sort of semantic passing on top for that you need to get exact headings exact labels and buttons if there's a report or Wikipedia page for example it has a lot of formatting you have to understand
+
+The Admin: formatting sub header and so on that we just take the whole page and top it let's say I want to make a knowledge graph for example China has just banned full magnet exports to any country now which are the other countries that can actually provide that and what is the current export if you ask this question right now our agent is just going to go on Google search that take first four five links and try and summarize that and come back to you but if you want to make a much deeper report where you go to that website go to
+
+The Admin: import website from there figure out who are its clients and subscribers and other stuff you need to have some sort of browser agent because everything is not available on the website or the Google search you have to go much deeper so moment you have to interact with the website you have to have an agent for that okay for example you just don't want the pricing for you just saw the flight right you want
+
+Krupal Joshi: Clear.
+
+The Admin: You want to actually book it, then this is the way. Not just figuring out your income tax. I'm not sure you have filter online or TDS or GST, but actually go on the website and do it. That's what we are talking about.
+
+Prasad Mhatre: Rohan, so I just wanted to understand the comparison between the two approaches. One is like right now we are using playright and…
+
+Prasad Mhatre: another is like taking screenshot going to the x and y coordinate clicking on it and again taking a screenshot. So in this approach which approach would be cheaper on LL website? Yeah. using the browser
+
+The Admin: the first approach as of now…
+
+The Admin: but the next session is on that how do we take a screenshot and actually figure out xy coordinates and check that because what has happening is let's go to playright for example what is Right? So it provides API to access browsers and access the internals of a website. if you see my browser right now or let's say if I open my computer right now all these links are there right and let's say I open word I can't do this right so in that case the only option I have and…
+
+The Admin: windows or iOS they don't provide the API for the screen that is being rendered only option I have is to essentially take a screenshot and…
+
+Prasad Mhatre: Correct. Yep.
+
+The Admin: then work with it and that is where we're going to introduce some tools for example Florence Exactly.
+
+01:40:00
+Prasad Mhatre: Mhm. Because the anthropics cloud computer use the same technique about technical screenshot and Okay. Yep.
+
+The Admin: And Microsoft also released Omni Passer 2. This is a state-of-the-art, but it's a mess for installing. That's the approach we're going to follow. The problem is if you start something like this, you can only see the screen that is available right now, So you'll not be able to pass for example the whole Wikipedia page. So this is going to be super useful…
+
+Prasad Mhatre: Mhm. Okay.
+
+The Admin: if you want to click something and just do something not for OCR of course can happen. But imagine the app to read the whole page or let's say just open this page. Look at how big the page is. take a screenshot process, I will lose all the URLs and icons that I will do. Whereas in case of the desktop apps, most of the apps have fixed URLs or a fixed position where I can find the icons again and again. For example, I will always find my help here. So, it's much more easier compared to the browser. That's why we have to use this password which can actually go on a website and extract those things and use those as a utility.
+
+The Admin: And second thing there is no way any tool in the world today can take a screen if I send a screenshot of this screen right now can re represent it in the HTML or…
+
+The Admin: other format right so that's a big issue so we cannot recreate the screenshot back into something that is ingestable so all text has to be passed for example for example I will not be able to get this icon at all whereas for a browser just some sort of PNG It's from somewhere and…
+
+Prasad Mhatre: Mhm. Yeah,…
+
+Prasad Mhatre: we got it.
+
+The Admin: that is why if you look at the tool that we have built if you go to MCP servers no browser and if you go to rles state
+
+The Admin: So we have two options actually and you need to think of how to use them. Get session snapshot. This is going to include the text elements and other stuff and along with that a screenshot also and you can decide you want to overlay or not. So the future approach for us is going to be of course on GMA where GMA can handle such things.
+
+The Admin: The reason I'm asking you to think about the browser use as separate thing and not a code heavy because moment you say code you're talking about a really good agent to be there but the moment you say that okay I just need to handle issue these commands as index equal to 8 or input element equal to four something like that then demo kind of model which is multimodel can handle the image where you can see that okay click summarize button and the ID happens to be eight according to text and I'll just go and click it so it's going to be a multimodal approach for the future versions but right now we have the code support both by the way you can take the state snapshot or PNG for each image and send to your model also so the code is ready for that the LMS locally may not be right imagine taking a screenshot of this that will be very heavy
+
+The Admin: That's up.
+
+Prasad Mhatre: You got it. Thank you.
+
+The Admin: Check. Yes.
+
+chay nandam: and so if I'm trying to understand this the right way so you're saying browser agents should be simple need not be perception decision action heavy right like how we have the actual loop but an agent architecture trying to solve a use case we should still have that mindset of writing that boring structure of JSON we discussed last two sessions right makes sense Excellent.
+
+The Admin: But can you summarize like I'm not saying throw away the perception. I'm saying we should not have something like this 100 times. If a page has 100 fields, you should not do this This is 200 times. Calling this and calling this. Maybe half state you can call it. So you have to figure out how do you automate it. So perception properly calls the browser agent which works with the browser. 100 calls are still required because there will be 100 fields but 200 calls not required. Once this is done then we get into to let's say perception.
+
+chay nandam: Yes.
+
+The Admin: Perception can say that you've done a mistake. Can you fix that? It fixes that and then go back. So 50% saving can happen just by making sure you have a separate browser agent which understands that a page has these kind of interactions and that's where your prompt is going to come in. The moment you say no it's like a decision and I'm going to just work on a code. You're basically being very lazy. You don't want to Work on the prompt properly. Then a browser agent will understand. moment I open a page, I get all the access. I need to find the elements and I I need to put the elements inside. That's how your agent should work. The best thing for you guys right now, the way I would have developed it and that's how I will develop it is basically not call my agent at all. I will not call my agent loop 3. outside. I'll make a new folder called browser agent and I'll use a browser agent to directly talk to my browser MCP and just make that work itself. Once that happens then I can easily integrate it back into my agent. Right?
+
+01:45:00
+chay nandam: Makes sense.
+
+The Admin: So it's a big hint to all of you just avoid the loop itself and try and make sure that your browser agent can do a lot in one step because if it can do a lot in one step then you can easily implement that back into the loop where the loop perception will take care lot doesn't mean it has finished the job it has to do the rest of stuff also and it will do the rest of stuff the next call of course much better…
+
+Amit Kaul (Amit): So will it also help in creating a simulator I want to get the stock price of Tata Motors every 15 minutes.
+
+The Admin: because right now we can't even open an SE website it can properly open something it will be able to actually enter the URL properly it will have the context…
+
+Amit Kaul (Amit): Exactly correct
+
+The Admin: which is related to how to handle browser which is literally 99% of the world right now if you're not talking about engineing domains and in the next session I'll tell you 99% of the engineing domain is not on browser it's on the apps and that's why we need computer use. All right, if there are no other question then I'll take you through the rest of the fling stuff but I'll again be very fast on this because I don't want to bore you guys on all the updates that have happened. So we just focus on important things that have changed compared to session 11.
+
+The Admin: I've added features which allows the perception to end early. For example if I now go and ask what does do it may actually go to the memory itself and just end it there. So it doesn't want to spend a lot of time. the prompt is now focused on making sure that it can end very very early. So it has a much better exit card then strategy is done properly. By the way we have a full parallel application right now. Did I tell you that last time a parallel approach was not pure parallel. This time the parallel is actually parallel which means we going to open three Python threads do all the three actions simultaneously and finish all of them. I don't know how it's going to work with MCP browser because I've not tested it. But if there are three code it has to run or three website it has to visit then my should do it. Let me show you that because that was also a big achievement and I would like some clap for that also.
+
+The Admin: let's Go here and I'll shut down my server. Yeah, let me show it to Let me show off first and I think in the agent loop fall back. execution fallback. Let's change that to paral is our server up. exit. So is let's call it
+
+The Admin: By the way, I've got a lot of resource exhaustion because of this parallel thing because it executes five searches parallely and Google comes back and says good Okay.
+
+The Admin: You see this Python thing. All three codes are being executed simultaneously. I hope so. It comes back and says more than one pool succeeded.
+
+01:50:00
+The Admin: At least Why was it timed out? Okay, I'll check why this happened. P is already executed. I'll just go back to older summit and execution time out.
+
+The Admin: Okay, that's a major update, but I'll see why it's not right now. Oops.
+
+The Admin: okay. Yes, I know I try once more. Sometimes to go blocks of lock simultaneously. that's If a tool fails twice, we have full halt and any step has three retries. That is something that we last time also. And this is again bit of equipment.
+
+The Admin: It's actually kernel the way we are writing our logic right now in kernel and you're soon going to see that we're going to cushion our whole software in a different way route.
+
+The Admin: So this is something I introduced last time but now if we fail you're going to see in the logs that we call our fail strategy as f1 or f_sub_2 or f3 that's much better we track and avoid repeating same variant everything is stored in graph session or global is much better right now attack summary is fixed now if you go back to any of the session which I finished properly you will see that we actually store our output in a much better way is dom dumps memory session logs and there's a session index also.
+
+The Admin: Every time we open a browser sorry maybe that's why it's fing okay there is not inside okay moment you open your MCP server 2 you're going to see that it actually goes inside the session summaries index and actually stores that also so every session is basically mapped back into the memory so this is the latest one today I spoke about incre You can see the new tab was open the browser right so now if I actually go ask my perception that what is incorus all about it's actually going to go in the memory and search that function back for me so that is something that's already added now I'm not seeing any execution output so maybe there's some debug yeah I'll check for
+
+01:55:00
+The Admin: Dish it is still fuzzy logic…
+
+devesh dashore: So Rohan last time also in session 11 it was able to search the memory but it was more of a deterministic search like fuzzy logic something like that. So this time okay.
+
+The Admin: but we are writing better outputs to our memory that's what I said so the output that is being written to the memory it looks like this we have session ID we have a time we never had time so now if you go back and ask what is the share price of ether it will go back in the memory the old code and say that she price is 390 she did a lot of time it is exactly right now in fact you can see this case also now 319 you can see time stamp of this is 19th of June May and…
+
+devesh dashore: So now perception will have more information about Okay.
+
+The Admin: it says today something okay 22nd right the current date and time is this but you can see that the data was what 19 it didn't pick up this is the old data you're using right now so such mistakes I'm trying to avoid that's why even in the prompt right now I'm not sure you've seen that or not or remember that I think I told you guys last time in the prompt also you're adding the current time as the first thing it is very important
+
+The Admin: for the agent to know what time and date and other things are there. So those are small nuances that keep getting added.
+
+The Admin: That's why I'm keeping exhausted log so you understand the whole development process.
+
+devesh dashore: Mhm. So now this date and…
+
+devesh dashore: time became part of prompt for every query this date and time will go to the perception right.
+
+The Admin: Not only that I'm trying to see these are the calls that I'm making myself and…
+
+devesh dashore: Mhm. Nope.
+
+The Admin: I'm sharing these with you because I look at how the session lock looks like. Should I store all of this in memory? I said no, I don't want right unless I see status equal to success. I'm not storing. And what is it that I'm storing this status. I don't need the final ID time stamp. I need result query and final. Right? That's what I decided and this is what gets added here. So now if you see session ID, original normalized query, I have Normalized and normalized query I needed because I wanted to search very fast.
+
+The Admin: But normal SQ is** up the URLs. That's the problem I know. So I need to fix that. Right. And then the summary output also. So these are the things that are now indexed into the search memory. I'm not searching through my random log. So only if the query was successfully solved, only then it becomes part from the memory. Then Execution engine is made slightly better. it's more secure. a lot of inbuilts are added now. So to make sure that code is not failing because there were some other things that were part of normal Python code but they were not getting implemented. For example, if you go in action and executor going to see that in the older one we never had double. So again a very small thing if you think about it but has to be there. So those are the small inputs that have been added.
+
+The Admin: then a really good amount of EST code to make sure that it's a stateful thing and it actually stores so every time our console opens our eutor opens the executor opens it has a full access to the global memory so your Python code now can be anything if it is refreshing a variable stored in the last 40 days of memory your executive may have access to that if you decide to make it possible basically that features enabled for Okay, so we have saved in builds. We have expanded cover include decimals base 4 because base 64 images will be being sent by a browser. So I made sure that this is also accessible in case you want to process it directly. Right? For example, think of it download all the images which are more than 2,000 by 2,000 pixel on this website. I resize that to 1024 1024 and save.
+
+The Admin: It is impossible to do it and I'm not sure if you guys have ever faced this problem or I faced this problem or not. In fact, I can't tell you every time I make a session in this session, there's not a single image. So, let me open any other image. and that's a process I have to follow again and again and again. Let me go back to a architecture. any image. I can pick literally any image because I do it for every single image without fail because I love you guys and you guys don't reciprocate properly. It's fine. But yeah, the things I have to do for you guys. So now I'll go on my ng upload the image that is there and look at the optimization it can do 1 KB.
+
+02:00:00
+The Admin: So all the images that I upload are optimized to make sure that you're not wasting any single amount of extra storage right now. Imagine that you have to do it something like you have to do something like this or you have to download some stuff from some website. Impossible. And it's actually faking. there's no change if I download and upload it again because all my images are already managed by this. Right? Let's say you have such images and 45 images on your website and you want to resize them using tiny painting. There's no way you can do it right now. And our tool right now also has something called you cannot use drag and drop using decision. You realize that right? It's going to be a nightmare for decision to figure out.
+
+The Admin: But the moment you have your gamma or something like a multimodel thing enabled then you can do drag and drop and I think I have kept a drag and drop outside in the tools to build your drag and drop right from which index to what index and basically when you look at two boxes where we have to drag one thing to other then we get the index of also. So that was very very important. So implemented now getting a couple snapshots full state is stored can replay the whole stuff in the execution engine. I just mentioned that now we have a secure reflective stateful capsule. we are routing and multiply should not take it into that safe globals.
+
+The Admin: I explained that much better error handling. There was a lot of JSON that was making day and night miserable. Finally I arrived at this solution. I think I've told you this last time also. Yes. This guy JSON repair and saved ton of nightmare for much better postprocessing. So we get all the information back. We have a thread pool worker three. So we can execute three commands at the same time. I'm not able to show it to you but probably I can.
+
+The Admin: test it will show if I'm not accessing some reason
+
+The Admin: Sorry. I think I just made that fall back again. come back when it opens. so pop-up par execution then execution snapshot a much better way. So all of the small things that actually help me then the browser agent I explain most important modules get stage summary extract all interactive elements flatten ax tree which is allowing me to get the really good state create structured element output and comprehensive markdown.
+
+The Admin: So from simple DOM and axe we're getting a semantic markdown and it looks really really well written. So even the markdown layout is recognized. Then we have to identify all the routes to make sure that we are making our markdown also very well. So we are routing our buttons inputs and drop downs to checkboxes. The fuzzy matching for dduplication. If there's a lot of text that is repeated because the incorers if on the incor website if you see there are text that is scrolling on top construction is there and I think written thrice so it just comes construction construction so clearing of all of that kind of stuff go back a command and see what it does okay let's take go decision it's supposed to come back with three options let's see what those options
+
+02:05:00
+The Admin: Yeah. Can I appreciate all three code executed at the same time? Single execution. I'll just check why it's not working on the browser thing. It worked. But I must have broken something. So you can see there are three different options because random number and was executed twice. we have three random. massive paralization you can actually write 100 there and process the same file 100 times. And sometimes other teams you may actually need Try with these variables. And now you have a solution to actually parally execute all of them in a separate Python thread. So tools that are there web p text web page summary convert video to markdown caption images. They're already there. It's fine. That's fine. Output is Fair enough.
+
+The Admin: Then on the semantic rack what things that already exist I'll not touch that but this is the part that is again new in 11 we never had a vector DB I fixed that properly in the 12th version I think I've lost the code for this because I see chunk one and chunk two so I think I messed up somewhere so I need to find that code of 256 or 512 thing back and integrate version 11 I have not shared because that was buggy so I'll try to share the version 12 yeah we have a summarize snapshot that is really really important okay I guess confidence value also yeah siz important tool arsenal we never had fallback logic tool introspection
+
+The Admin: proxy systems or structured tool schema. these are there by the way now if you start visiting any website it will part of your agentic system you realize that let's check that You see the state preservation is not correct as I said prompt is going with the last information output.
+
+The Admin: the first question becomes the actual question. So yeah no browser tools right now we have all of them session 11. Yes we are tracking the variants So the variants of code are also getting saved. So that variance in the graph and that is a very very important moment to start working on the deep research agent.
+
+The Admin: Now and that's where we have the plan aware guarders moment you have tools start failing now we can access them now moment we have the user point which we have not successfully closed can store that in the graph so the graph is able to handle that I mentioned about it last time but now it's included okay by the way if you just notice I've included it but not finished it and
+
+The Admin: Let's go to decision and look
+
+The Admin: add this interesting thing they have added it's not there I'll search return two this is a very interesting thing that I added and it's part of all the agents right now so what do you think this can anybody guess so our perception decision summarize also I think not sure summarize has it because summarize is supposed to be the end of everything. So why it doesn't happen? Anyone any guess return two.
+
+02:10:00
+Soma Korada: The flow basically the perception calling decision.
+
+The Admin: So right now we have a fixed route right ll do we'll do two can you remind me what all fail right now I will share
+
+The Admin: So what's the logic of this two? So perception and decision has something called return to. I'm not sure perception has this. Let me first check I've added a perception or not. It's there. Okay, good.
+
+The Admin: So what this allow us to do right now our code works like this. Perception goes to decision goes to perception goes to. Right? Yes or no. These are the only options that we have. But now we have this field called return to. So you can take a shortcut. The student can say no I want to go out and maybe talk to the browser directly.
+
+The Admin: So it will enable a browser. Browser will do something and will finish a job and return the code to the next step or the decision itself and then decision can follow through. The return to is a sort of shortcut that allows one tool. It's a pure multi- aent system basically where one agent can call on the agent itself without making sure the perception is the only guy who can call. That's a very important field that's yet added in the schema. So you do update on it and we're waiting for the session 15 16 17 that's where we're going to be using it. So this prompt you have fallback failure modes are captured properly and the small things that have changed the course ever. If you want to see that what have happened then you can come back to this and check. So ment let's talk about your assignment in detail.
+
+The Admin: Design a standalone browser agent just like summarizer or decision. It should take one instruction for perception but can do n number of steps internally till it succeeds. Objective is to find a form available on a website mentioned in assignment page. So I will share a web page on that web page you have to find the form and once you find the form you have to fill that in one step. Are we All Open to all questions now.
+
+Nikhil Shrimali: role first search is always in the memory right then we go to perception to check…
+
+Nikhil Shrimali: if we get the output from the memory or not and then it goes to the decision so what happened in the previous search that you're making is did not it went to I think decision first
+
+The Admin: No, no,…
+
+The Admin: it tried to search internally but I think I have broken something. So I need to check that because if we see perception here it always gets the memory and that will be in the agent loop. So let's just change this to Define perception initial perception.
+
+Nikhil Shrimali: Thank you.
+
+The Admin: It's set up. Initialize initi session. It does a fuzzy search first and…
+
+02:15:00
+Nikhil Shrimali: Okay.
+
+The Admin: then it's supposed to call perception. I'm just going to see why it did not call or I was tweaking some values. So sometimes it's harsher on how I'm searching it. It's not a semantic search, So if I ask what do you know about incurs, there's not going to be enough overlap. So I need to check exactly what's happening there. So it will ask me qu okay so I'm here right the self do we have something called memory
+
+The Admin: empty right now.
+
+The Admin: Yeah. So something is happening. So the memory is not fil that that is exactly…
+
+Nikhil Shrimali: Okay, I believe the code…
+
+Nikhil Shrimali: which I remember is it had search memory before and then per section.
+
+The Admin: what has happened. But I moved that into initialization is here and…
+
+Nikhil Shrimali: Okay.
+
+The Admin: it is supposed to make this cell for yes already.
+
+Nikhil Shrimali: search memory here.
+
+The Admin: Yes, something is happening here. Something is not working.
+
+devesh dashore: So Rowan we are not doing multiple calls between perception and the browser agit but after filling the before clicking submit should we go to perception and tell that okay form is filled check it okay …
+
+The Admin: Yes. Yes.
+
+The Admin: Yes. Correct.
+
+devesh dashore: because perception will give all the input so that it has to validate okay the form has filled correctly or not something like that
+
+The Admin: What am I?
+
+Monimoy Purkayastha: Yeah, one question is that some website right they give the rest APIs and all this stuff right so this browser engine is to be used only when we do not have such kind of API based facilities and things right no…
+
+The Admin: Why you talking about rest API? That's a browser less interaction. Correct.
+
+Monimoy Purkayastha: what I meant is that let's say I wanted to have a forms and things let's say I want to book something right and it provides some APIs which You can do it through let's say name and all these things using the API calls right versus means some of the websites when we does not provide it right then we need to use the browser browser stuff right
+
+The Admin: Dish I'm not using cursor at all by the way.
+
+devesh dashore: So Rowan for all the development you are using cursor. are you giving whole okay you're writing everything by yourself.
+
+The Admin:
+
+The Admin: No, no, no, no. I'm not using cursor because what I found is first of all cursor this claw 4 is amazing and…
+
+devesh dashore: Mhm. Okay.
+
+The Admin: sound really really good but I use that in last one day to fix my MCP server but till then I was working with charged because what I figured is that because charge has less context I have to pinpoint the problem to it and I understand what charged is doing I have to copy code and paste directly that work has to happen when I work with this cursor just does 100 changes at the same time I have no idea what is happening again,…
+
+02:20:00
+Soma Korada: Are you good?
+
+The Admin: he's a good guy.
+
+Soma Korada: Is good. Okay. so Rohan on the memory thing we are searching across different sessions…
+
+Soma Korada: but shouldn't it be that we restricted to just the session we are in because if there are multiple users and each user has their own session ideally we should not search across users memory right correct
+
+The Admin: You changed the question.
+
+The Admin: You started with something else and change the question. You maintain the session only for the whole query system only for one user, right? That's correct.
+
+Soma Korada: so ideally your memory should be only that session right if you're asking further questions maybe the previous answers or previous questions can be taken as context but not really another session's information but here I thought we are searching across all the different JSONs we have in the memory got it okay thank
+
+The Admin: Because it's only me who's using it.
+
+The Admin: I think I've messed up something big. That's it.
+
+devesh dashore: Rohan one question maybe not related to the assignment or what we discussed today so there is one colleague right who is like MLOps DevOps expert and he thinks that coding agents and other stuffs are like bogus right and he's quite knowledgeable person and I had this contradiction that why still couple of developers think that it won't be able to code right And I think ML apps DevOps is something which I think will be automated very fast…
+
+devesh dashore: because it's all L based, You write YAML and then it spin ups clusters and other stuff. So do you think I just wanted to know your opinion on this.
+
+The Admin: If Andre Gapati says that this is the future…
+
+The Admin: then I also say it's a future. I've not found anyone else more intelligent than that gentleman and he makes very calculated statements. the speed at which I myself are developing this impossible if these tools were not available literally literally impossible what this is doing is and probably because your friend is a really good coder that's why he's hating it but what has happened in last one year is the knowhow required to develop extremely complex tool has broken down and what generally happens is people who are really good coder they do not know what to code and people who know and have ideas they don't know how to code that
+
+The Admin: has bridged. So now people who do not know how to code when I say do not know how to code as good as your friend right today I can't write a Linux kernel maybe a year ago I should have said I can't write a Linux kernel but today I can attempt it that is what has changed so people with really good ideas and a good understanding of programming can excel dramatically whereas people who are really very very good they're going to be angry because now someone who substandard from them compared to experience and knowhow can also compete with them. These are tools and we have to leverage the tools and we have to respect that these tools are there. That means that I need to deliver faster and that also means that a lot of people are going to deliver a lot more. in fact exactly in the same context somebody said he was the first prime minister of Germany also.
+
+The Admin: It's something related to what is happening on Instagram also audience I forgot but what it basically meant is that exactly when you don't have audience attention is very expensive and there's a lot of attention then audience is very expensive. It's a very intuitive way of saying what he's trying to say. I'll explain what he's saying. Earlier making a tool was very important because that was the most difficult thing. Right? So being a super intelligent coder was a blessing. But now because making the tools are very very easy, it has reversed.
+
+02:25:00
+The Admin: The tool has to be really good. Let me repeat it again because I'm remembering what you're saying. You have thousand coders but only few of them can make a very good tool. Right? That's why there's a preference code on the coder who's a good coder. But now because all of them can make thousand tools, it's going to be finally on the tool which tool is actually better. So we don't care about the coder anymore. that is what actually I'm going to stop recording.
+
+devesh dashore: Mhm.
+
+The Admin: I think you're going philosophical and if you have any questions I can hear. I would like today's session. it can automate.
+
+Meeting ended after 02:26:01 👋
+This editable transcript was computer generated and might contain errors. People can also change the text after it was created.

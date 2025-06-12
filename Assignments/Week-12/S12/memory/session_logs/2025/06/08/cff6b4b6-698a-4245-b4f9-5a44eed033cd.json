@@ -1,0 +1,791 @@
+{
+  "context": {
+    "session_id": "cff6b4b6-698a-4245-b4f9-5a44eed033cd",
+    "original_query": "Query 1: Open reddit.com and tell me what you see.",
+    "globals": {
+      "memory": [
+        {
+          "score": 61.53846153846154,
+          "session_id": "be0e37b2-c3bb-4997-b149-3eb2f7f0cfaf",
+          "original_query": "Query 1: What is 4 * 4?",
+          "summary_output": "4 * 4 = 16",
+          "timestamp": "2025-05-19T05:55:46Z"
+        },
+        {
+          "score": 58.18181818181818,
+          "session_id": "27100044-4175-4482-9fd4-9598da73f529",
+          "original_query": "Query 1: What is the latest stock price of tata motors on nse?\nResponse 1: No meaningful information was found in the sources available. You may try rephrasing or expanding your query.\nQuery 2: I didn't get final stock price!\nResponse 2: I was unable to automatically extract the latest stock price of Tata Motors on NSE. Please review the following URLs for the information:\n\n*   [Google Finance](https://www.google.com/finance/quote/TATAMOTORS:NSE)\n*   [NSE India](https://www.nseindia.com/get-quotes/equity?symbol=TATAMOTORS)\n*   [Moneycontrol](https://www.moneycontrol.com/india/stockpricequote/auto-lcvshcvs/tatamotors/TM03)\nQuery 3: Can you do it for me again?\nResponse 3: Despite multiple attempts, I was unable to automatically extract the latest stock price of Tata Motors on the NSE. Please manually review the following URLs to find the information:\n\n*   [Google Finance](https://www.google.com/finance/quote/TATAMOTORS:NSE)\n*   [NSE India](https://www.nseindia.com/get-quotes/equity?symbol=TATAMOTORS)\n*   [Moneycontrol](https://www.moneycontrol.com/india/stockpricequote/auto-lcvshcvs/tatamotors/TM03)\nQuery 4: Can you tell me the URL failing information that you're seeing in your logs or memory?",
+          "summary_output": "I was unable to automatically extract the latest stock price of Tata Motors on the NSE after multiple attempts. For your convenience, please manually review the following URLs to find the information:\n\n*   [Google Finance](https://www.google.com/finance/quote/TATAMOTORS:NSE)\n*   [NSE India](https://www.nseindia.com/get-quotes/equity?symbol=TATAMOTORS)\n*   [Moneycontrol](https://www.moneycontrol.com/india/stockpricequote/auto-lcvshcvs/tatamotors/TM03)\n\nPlease note that I do not have access to logs for debugging the failure.",
+          "timestamp": "2025-05-19T06:08:44Z"
+        },
+        {
+          "score": 58.18181818181818,
+          "session_id": "54eff5d7-3437-4fff-8f7c-4b7f05de91e8",
+          "original_query": "Query 1: What are these articles talking about, tell me in detail: https://indianexpress.com/article/india/modi-france-visit-nuclear-reactors-missiles-engines-india-and-france-deepen-ties-9833093/, https://www.insightsonindia.com/2025/02/13/india-france-relations/,https://www.indiatoday.in/india/story/india-france-strengthen-defence-ties-with-air-maritime-cooperation-2679292-2025-02-13 and https://www.millenniumpost.in/big-stories/india-france-ties-reach-new-heights-as-modi-macron-seal-defence-trade-deals-598608",
+          "summary_output": "## \ud83c\uddee\ud83c\uddf3\ud83c\uddeb\ud83c\uddf7 India-France Relations: A Detailed Overview\n\nBased on recent reports, India and France have significantly strengthened their bilateral relations, particularly during PM Modi's visit to France. Key areas of cooperation include:\n\n### \ud83e\udd1d Defence Cooperation\n\n*   **Joint Production and Technology Transfer:** Focus on joint production, technology transfer, and advanced military platforms.\n*   **Scorpene Submarines:** Continued construction of Scorpene submarines with the integration of DRDO's Air Independent Propulsion (AIP) system.\n*   **Potential Procurement:** France considering the acquisition of India's Pinaka Multiple Barrel Rocket Launcher (MBRL).\n*   **Eurodrone MALE Program:** India included as an observer in the European drone program.\n*   **Naval Exercises:** Increased joint naval exercises and patrols to enhance maritime security in the Indo-Pacific.\n*   **FRIND-X:** Launch of France-India Defence Startup Excellence (FRIND-X) to connect startups and foster innovation in defence technology.\n\n### \u26a1 Nuclear Energy\n\n*   **Small Modular Reactors (SMRs) and Advanced Modular Reactors (AMRs):** Agreement to co-design, co-develop, and co-produce SMRs and AMRs.\n*   **Jaitapur Nuclear Plant:** Discussions and progress review on the long-pending Jaitapur project, emphasizing its role in India's clean energy transition.\n\n### \ud83e\udd16 Artificial Intelligence (AI)\n\n*   **India-France AI Roadmap:** Focus on developing safe, secure, and trustworthy AI, aligning with shared values.\n*   **AI Action Summit:** India proposed hosting the next AI summit in 2026, designated as the India-France Year of Innovation.\n\n### \ud83c\udf10 Economic and Cultural Ties\n\n*   **Startup Collaboration:** Inclusion of Indian startups in France's Station F incubator.\n*   **UPI Expansion:** Expansion of India's real-time payment system in France.\n*   **Young Professional Scheme:** Operationalization to promote legal mobility of professionals and students.\n\n### \ud83c\udf0f Indo-Pacific Cooperation\n\n*   **Triangular Development Cooperation:** Joint projects in third countries to support climate and SDG-focused initiatives in the Indo-Pacific region.\n\n**Sources:**\n*   [Indian Express](https://indianexpress.com/article/india/modi-france-visit-nuclear-reactors-missiles-engines-india-and-france-deepen-ties-9833093/)\n*   [Insights on India](https://www.insightsonindia.com/2025/02/13/india-france-relations/)\n*   [India Today](https://www.indiatoday.in/india/story/india-france-strengthen-defence-ties-with-air-maritime-cooperation-2679292-2025-02-13)\n*   [Millennium Post](https://www.millenniumpost.in/big-stories/india-france-ties-reach-new-heights-as-modi-macron-seal-defence-trade-deals-598608)\n\n**Overall:**\nIndia and France are strengthening ties across multiple sectors, enhancing their strategic partnership and global influence. However, challenges such as implementation delays, technological barriers, and geopolitical risks need to be addressed for sustained cooperation.",
+          "timestamp": "2025-05-19T01:46:25Z"
+        }
+      ]
+    },
+    "memory": [
+      {
+        "original_query": "Query 1: Open reddit.com and tell me what you see.",
+        "result_requirement": "Final summary",
+        "summarizer_summary": "Reddit is a popular social media platform and online community where users can share content, engage in discussions, and vote on submissions. It is organized into various user-created communities called \"subreddits,\" each focusing on a specific topic, interest, or theme. Users can submit posts, which can include text, images, videos, or links, and other users can comment on these posts and vote them up or down. The voting system determines the visibility and ranking of posts within subreddits and on the site's front page. Reddit is known for its diverse range of communities, user-generated content, and active discussions. Due to technical difficulties, a live summary of the front page is unavailable.",
+        "confidence": 0.95,
+        "original_goal_achieved": true,
+        "route": "summarize"
+      }
+    ],
+    "graph": {
+      "directed": true,
+      "multigraph": false,
+      "graph": {},
+      "nodes": [
+        {
+          "data": {
+            "index": "ROOT",
+            "description": "initial query",
+            "type": "ROOT",
+            "status": "completed",
+            "result": null,
+            "conclusion": null,
+            "error": null,
+            "perception": {
+              "entities": [
+                "reddit.com"
+              ],
+              "result_requirement": "Description of the content on reddit.com",
+              "original_goal_achieved": false,
+              "local_goal_achieved": false,
+              "confidence": "0.9",
+              "reasoning": "The query requires opening a website and describing its content. This requires a tool to access the internet and extract the content from the webpage.",
+              "local_reasoning": "The original query has just been received and no steps have been executed yet. Therefore, the goal is not yet achieved.",
+              "last_tooluse_summary": "Not applicable",
+              "solution_summary": "Not ready yet.",
+              "route": "decision"
+            },
+            "from_step": null
+          },
+          "id": "ROOT"
+        },
+        {
+          "data": {
+            "index": "0",
+            "description": "Open reddit.com in a browser tab.",
+            "type": "CODE",
+            "status": "completed",
+            "result": {},
+            "conclusion": null,
+            "error": null,
+            "perception": {
+              "entities": [
+                "reddit.com"
+              ],
+              "result_requirement": "Description of the content on reddit.com",
+              "original_goal_achieved": false,
+              "local_goal_achieved": false,
+              "confidence": "0.6",
+              "reasoning": "The previous step opened reddit.com in a browser. The next logical step is to extract the content from the webpage and describe it. This requires a tool to extract text content from the opened browser. I'm routing to decision since a next tool step is necessary.",
+              "local_reasoning": "The webpage has been opened in the previous step, but the content has not been extracted yet.",
+              "last_tooluse_summary": "Browser tool opened reddit.com in a tab.",
+              "solution_summary": "Not ready yet.",
+              "route": "decision"
+            },
+            "from_step": "ROOT"
+          },
+          "id": "0"
+        },
+        {
+          "data": {
+            "index": "1",
+            "description": "Summarize the extracted content to describe what's on reddit.com",
+            "type": "CODE",
+            "status": "completed",
+            "result": null,
+            "conclusion": null,
+            "error": null,
+            "perception": {
+              "entities": [
+                "reddit.com",
+                "content"
+              ],
+              "result_requirement": "Description of the content on reddit.com",
+              "original_goal_achieved": false,
+              "local_goal_achieved": false,
+              "confidence": "0.3",
+              "reasoning": "The last step attempted to summarize content, but resulted in a failure. Further tool-based steps are unlikely to succeed given the lack of extracted content. It's better to summarize based on the information available within the browser tool, or information the agent might be able to find about reddit.",
+              "local_reasoning": "The summarization step failed. There is nothing to summarize based on the current execution. Fallback to general knowledge or available browser tool content about reddit.com, if available.",
+              "last_tooluse_summary": "Summarization failed.",
+              "solution_summary": "Not ready yet.",
+              "route": "summarize",
+              "instruction_to_summarize": "Summarize the general content and purpose of reddit.com, based on available information. If possible, describe the typical user experience and types of content found on the platform. Avoid any specific details since there's no access to live content. If browser content extraction is possible provide general summary of reddit.com from what is in the browser"
+            },
+            "from_step": "0"
+          },
+          "id": "1"
+        },
+        {
+          "data": {
+            "index": "2",
+            "description": "Summarize the content of the page.",
+            "type": "CODE",
+            "status": "Skipped",
+            "result": null,
+            "conclusion": null,
+            "error": null,
+            "perception": null,
+            "from_step": "ROOT"
+          },
+          "id": "2"
+        }
+      ],
+      "links": [
+        {
+          "type": "normal",
+          "source": "ROOT",
+          "target": "0"
+        },
+        {
+          "type": "normal",
+          "source": "ROOT",
+          "target": "1"
+        },
+        {
+          "type": "normal",
+          "source": "ROOT",
+          "target": "2"
+        },
+        {
+          "type": "normal",
+          "source": "0",
+          "target": "1"
+        }
+      ]
+    }
+  },
+  "session": {
+    "session_id": "cff6b4b6-698a-4245-b4f9-5a44eed033cd",
+    "original_query": "Query 1: Open reddit.com and tell me what you see.",
+    "perception_snapshots": [
+      {
+        "run_id": "cff6b4b6-698a-4245-b4f9-5a44eed033cd-P",
+        "snapshot_type": "user_query",
+        "entities": [
+          "reddit.com"
+        ],
+        "result_requirement": "Description of the content on reddit.com",
+        "original_goal_achieved": false,
+        "reasoning": "The query requires opening a website and describing its content. This requires a tool to access the internet and extract the content from the webpage.",
+        "local_goal_achieved": false,
+        "local_reasoning": "The original query has just been received and no steps have been executed yet. Therefore, the goal is not yet achieved.",
+        "last_tooluse_summary": "Not applicable",
+        "solution_summary": "Not ready yet.",
+        "confidence": "0.9",
+        "route": "decision",
+        "timestamp": "...",
+        "return_to": ""
+      },
+      {
+        "run_id": "cff6b4b6-698a-4245-b4f9-5a44eed033cd-P",
+        "snapshot_type": "step_result",
+        "entities": [
+          "reddit.com"
+        ],
+        "result_requirement": "Description of the content on reddit.com",
+        "original_goal_achieved": false,
+        "reasoning": "The previous step opened reddit.com in a browser. The next logical step is to extract the content from the webpage and describe it. This requires a tool to extract text content from the opened browser. I'm routing to decision since a next tool step is necessary.",
+        "local_goal_achieved": false,
+        "local_reasoning": "The webpage has been opened in the previous step, but the content has not been extracted yet.",
+        "last_tooluse_summary": "Browser tool opened reddit.com in a tab.",
+        "solution_summary": "Not ready yet.",
+        "confidence": "0.6",
+        "route": "decision",
+        "timestamp": "...",
+        "return_to": ""
+      },
+      {
+        "run_id": "cff6b4b6-698a-4245-b4f9-5a44eed033cd-P",
+        "snapshot_type": "step_result",
+        "entities": [
+          "reddit.com",
+          "content"
+        ],
+        "result_requirement": "Description of the content on reddit.com",
+        "original_goal_achieved": false,
+        "reasoning": "The last step attempted to summarize content, but resulted in a failure. Further tool-based steps are unlikely to succeed given the lack of extracted content. It's better to summarize based on the information available within the browser tool, or information the agent might be able to find about reddit.",
+        "local_goal_achieved": false,
+        "local_reasoning": "The summarization step failed. There is nothing to summarize based on the current execution. Fallback to general knowledge or available browser tool content about reddit.com, if available.",
+        "last_tooluse_summary": "Summarization failed.",
+        "solution_summary": "Not ready yet.",
+        "confidence": "0.3",
+        "route": "summarize",
+        "timestamp": "...",
+        "return_to": ""
+      }
+    ],
+    "decision_snapshots": [
+      {
+        "run_id": "b0ae7ddd-223e-4804-b0a3-c29484906d07",
+        "input": {
+          "current_time": "2025-06-08T09:00:20.904787",
+          "plan_mode": "initial",
+          "planning_strategy": "exploratory",
+          "original_query": "Query 1: Open reddit.com and tell me what you see.",
+          "perception": {
+            "entities": [
+              "reddit.com"
+            ],
+            "result_requirement": "Description of the content on reddit.com",
+            "original_goal_achieved": false,
+            "local_goal_achieved": false,
+            "confidence": "0.9",
+            "reasoning": "The query requires opening a website and describing its content. This requires a tool to access the internet and extract the content from the webpage.",
+            "local_reasoning": "The original query has just been received and no steps have been executed yet. Therefore, the goal is not yet achieved.",
+            "last_tooluse_summary": "Not applicable",
+            "solution_summary": "Not ready yet.",
+            "route": "decision"
+          },
+          "plan_graph": {},
+          "completed_steps": [
+            {
+              "index": "ROOT",
+              "description": "initial query",
+              "type": "ROOT",
+              "status": "completed",
+              "result": null,
+              "conclusion": null,
+              "error": null,
+              "perception": {
+                "entities": [
+                  "reddit.com"
+                ],
+                "result_requirement": "Description of the content on reddit.com",
+                "original_goal_achieved": false,
+                "local_goal_achieved": false,
+                "confidence": "0.9",
+                "reasoning": "The query requires opening a website and describing its content. This requires a tool to access the internet and extract the content from the webpage.",
+                "local_reasoning": "The original query has just been received and no steps have been executed yet. Therefore, the goal is not yet achieved.",
+                "last_tooluse_summary": "Not applicable",
+                "solution_summary": "Not ready yet.",
+                "route": "decision"
+              },
+              "from_step": null
+            }
+          ],
+          "failed_steps": [
+            {
+              "index": "ROOT",
+              "description": "initial query",
+              "type": "ROOT",
+              "status": "completed",
+              "result": null,
+              "conclusion": null,
+              "error": null,
+              "perception": {
+                "entities": [
+                  "reddit.com"
+                ],
+                "result_requirement": "Description of the content on reddit.com",
+                "original_goal_achieved": false,
+                "local_goal_achieved": false,
+                "confidence": "0.9",
+                "reasoning": "The query requires opening a website and describing its content. This requires a tool to access the internet and extract the content from the webpage.",
+                "local_reasoning": "The original query has just been received and no steps have been executed yet. Therefore, the goal is not yet achieved.",
+                "last_tooluse_summary": "Not applicable",
+                "solution_summary": "Not ready yet.",
+                "route": "decision"
+              },
+              "from_step": null
+            }
+          ],
+          "globals_schema": {
+            "memory": {
+              "type": "list",
+              "preview": "[{'score': 61.53846153846154, 'session_id': 'be0e37b2-c3bb-4997-b149-3eb2f7f0cfaf', 'original_query': 'Query 1: What is 4 * 4?', 'summary_output': '4 * 4 = 16', 'timestamp': '2025-05-19T05:55:46Z'}, {'score': 58.18181818181818, 'session_id': '27100044-4175-4482-9fd4-9598da73f529', 'original_query': \"Query 1: What is the latest stock price of tata motors on nse?\\nResponse 1: No meaningful information was found in the sources available. You may try rephrasing or expanding your query.\\nQuery 2: I d\u2026"
+            }
+          }
+        },
+        "output": {
+          "plan_graph": {
+            "nodes": [
+              {
+                "id": "0",
+                "description": "Open reddit.com in a browser tab."
+              },
+              {
+                "id": "1",
+                "description": "Get the comprehensive markdown of the page."
+              },
+              {
+                "id": "2",
+                "description": "Summarize the content of the page."
+              }
+            ],
+            "edges": [
+              {
+                "from": "ROOT",
+                "to": "0",
+                "type": "normal"
+              },
+              {
+                "from": "0",
+                "to": "1",
+                "type": "normal"
+              },
+              {
+                "from": "1",
+                "to": "2",
+                "type": "normal"
+              }
+            ]
+          },
+          "next_step_id": "0",
+          "code_variants": {
+            "CODE_0A": "open_tab(\"reddit.com\")\nreturn {}",
+            "CODE_0B": "open_tab(\"reddit.com\")\nreturn {}",
+            "CODE_0C": "open_tab(\"reddit.com\")\nreturn {}"
+          }
+        },
+        "next_step_id": "0",
+        "plan_graph": {
+          "nodes": [
+            {
+              "id": "0",
+              "description": "Open reddit.com in a browser tab."
+            },
+            {
+              "id": "1",
+              "description": "Get the comprehensive markdown of the page."
+            },
+            {
+              "id": "2",
+              "description": "Summarize the content of the page."
+            }
+          ],
+          "edges": [
+            {
+              "from": "ROOT",
+              "to": "0",
+              "type": "normal"
+            },
+            {
+              "from": "0",
+              "to": "1",
+              "type": "normal"
+            },
+            {
+              "from": "1",
+              "to": "2",
+              "type": "normal"
+            }
+          ]
+        },
+        "code_variants": {
+          "CODE_0A": "open_tab(\"reddit.com\")\nreturn {}",
+          "CODE_0B": "open_tab(\"reddit.com\")\nreturn {}",
+          "CODE_0C": "open_tab(\"reddit.com\")\nreturn {}"
+        },
+        "timestamp": null,
+        "return_to": ""
+      },
+      {
+        "run_id": "2b146fe6-2bff-4506-aeb7-32bab1bbbd29",
+        "input": {
+          "current_time": "2025-06-08T09:00:30.759131",
+          "plan_mode": "initial",
+          "planning_strategy": "exploratory",
+          "original_query": "Query 1: Open reddit.com and tell me what you see.",
+          "perception": {
+            "entities": [
+              "reddit.com"
+            ],
+            "result_requirement": "Description of the content on reddit.com",
+            "original_goal_achieved": false,
+            "local_goal_achieved": false,
+            "confidence": "0.6",
+            "reasoning": "The previous step opened reddit.com in a browser. The next logical step is to extract the content from the webpage and describe it. This requires a tool to extract text content from the opened browser. I'm routing to decision since a next tool step is necessary.",
+            "local_reasoning": "The webpage has been opened in the previous step, but the content has not been extracted yet.",
+            "last_tooluse_summary": "Browser tool opened reddit.com in a tab.",
+            "solution_summary": "Not ready yet.",
+            "route": "decision"
+          },
+          "plan_graph": {},
+          "completed_steps": [
+            {
+              "index": "ROOT",
+              "description": "initial query",
+              "type": "ROOT",
+              "status": "completed",
+              "result": null,
+              "conclusion": null,
+              "error": null,
+              "perception": {
+                "entities": [
+                  "reddit.com"
+                ],
+                "result_requirement": "Description of the content on reddit.com",
+                "original_goal_achieved": false,
+                "local_goal_achieved": false,
+                "confidence": "0.9",
+                "reasoning": "The query requires opening a website and describing its content. This requires a tool to access the internet and extract the content from the webpage.",
+                "local_reasoning": "The original query has just been received and no steps have been executed yet. Therefore, the goal is not yet achieved.",
+                "last_tooluse_summary": "Not applicable",
+                "solution_summary": "Not ready yet.",
+                "route": "decision"
+              },
+              "from_step": null
+            },
+            {
+              "index": "0",
+              "description": "Open reddit.com in a browser tab.",
+              "type": "CODE",
+              "status": "completed",
+              "result": {},
+              "conclusion": null,
+              "error": null,
+              "perception": {
+                "entities": [
+                  "reddit.com"
+                ],
+                "result_requirement": "Description of the content on reddit.com",
+                "original_goal_achieved": false,
+                "local_goal_achieved": false,
+                "confidence": "0.6",
+                "reasoning": "The previous step opened reddit.com in a browser. The next logical step is to extract the content from the webpage and describe it. This requires a tool to extract text content from the opened browser. I'm routing to decision since a next tool step is necessary.",
+                "local_reasoning": "The webpage has been opened in the previous step, but the content has not been extracted yet.",
+                "last_tooluse_summary": "Browser tool opened reddit.com in a tab.",
+                "solution_summary": "Not ready yet.",
+                "route": "decision"
+              },
+              "from_step": "ROOT"
+            }
+          ],
+          "failed_steps": [
+            {
+              "index": "ROOT",
+              "description": "initial query",
+              "type": "ROOT",
+              "status": "completed",
+              "result": null,
+              "conclusion": null,
+              "error": null,
+              "perception": {
+                "entities": [
+                  "reddit.com"
+                ],
+                "result_requirement": "Description of the content on reddit.com",
+                "original_goal_achieved": false,
+                "local_goal_achieved": false,
+                "confidence": "0.9",
+                "reasoning": "The query requires opening a website and describing its content. This requires a tool to access the internet and extract the content from the webpage.",
+                "local_reasoning": "The original query has just been received and no steps have been executed yet. Therefore, the goal is not yet achieved.",
+                "last_tooluse_summary": "Not applicable",
+                "solution_summary": "Not ready yet.",
+                "route": "decision"
+              },
+              "from_step": null
+            },
+            {
+              "index": "0",
+              "description": "Open reddit.com in a browser tab.",
+              "type": "CODE",
+              "status": "completed",
+              "result": {},
+              "conclusion": null,
+              "error": null,
+              "perception": {
+                "entities": [
+                  "reddit.com"
+                ],
+                "result_requirement": "Description of the content on reddit.com",
+                "original_goal_achieved": false,
+                "local_goal_achieved": false,
+                "confidence": "0.6",
+                "reasoning": "The previous step opened reddit.com in a browser. The next logical step is to extract the content from the webpage and describe it. This requires a tool to extract text content from the opened browser. I'm routing to decision since a next tool step is necessary.",
+                "local_reasoning": "The webpage has been opened in the previous step, but the content has not been extracted yet.",
+                "last_tooluse_summary": "Browser tool opened reddit.com in a tab.",
+                "solution_summary": "Not ready yet.",
+                "route": "decision"
+              },
+              "from_step": "ROOT"
+            }
+          ],
+          "globals_schema": {
+            "memory": {
+              "type": "list",
+              "preview": "[{'score': 61.53846153846154, 'session_id': 'be0e37b2-c3bb-4997-b149-3eb2f7f0cfaf', 'original_query': 'Query 1: What is 4 * 4?', 'summary_output': '4 * 4 = 16', 'timestamp': '2025-05-19T05:55:46Z'}, {'score': 58.18181818181818, 'session_id': '27100044-4175-4482-9fd4-9598da73f529', 'original_query': \"Query 1: What is the latest stock price of tata motors on nse?\\nResponse 1: No meaningful information was found in the sources available. You may try rephrasing or expanding your query.\\nQuery 2: I d\u2026"
+            }
+          }
+        },
+        "output": {
+          "plan_graph": {
+            "nodes": [
+              {
+                "id": "0",
+                "description": "Extract comprehensive markdown from reddit.com"
+              },
+              {
+                "id": "1",
+                "description": "Summarize the extracted content to describe what's on reddit.com"
+              }
+            ],
+            "edges": [
+              {
+                "from": "ROOT",
+                "to": "0",
+                "type": "normal"
+              },
+              {
+                "from": "0",
+                "to": "1",
+                "type": "normal"
+              }
+            ]
+          },
+          "next_step_id": "0",
+          "code_variants": {
+            "CODE_0A": "page_content = get_comprehensive_markdown()\nreturn {\"page_content_0A\": page_content}",
+            "CODE_0B": "interactive_elements = get_interactive_elements(\"\", True, True)\nreturn {\"interactive_elements_0B\": interactive_elements}",
+            "CODE_0C": "page_structure = get_enhanced_page_structure()\nreturn {\"page_structure_0C\": page_structure}"
+          }
+        },
+        "next_step_id": "0",
+        "plan_graph": {
+          "nodes": [
+            {
+              "id": "0",
+              "description": "Extract comprehensive markdown from reddit.com"
+            },
+            {
+              "id": "1",
+              "description": "Summarize the extracted content to describe what's on reddit.com"
+            }
+          ],
+          "edges": [
+            {
+              "from": "ROOT",
+              "to": "0",
+              "type": "normal"
+            },
+            {
+              "from": "0",
+              "to": "1",
+              "type": "normal"
+            }
+          ]
+        },
+        "code_variants": {
+          "CODE_0A": "page_content = get_comprehensive_markdown()\nreturn {\"page_content_0A\": page_content}",
+          "CODE_0B": "interactive_elements = get_interactive_elements(\"\", True, True)\nreturn {\"interactive_elements_0B\": interactive_elements}",
+          "CODE_0C": "page_structure = get_enhanced_page_structure()\nreturn {\"page_structure_0C\": page_structure}"
+        },
+        "timestamp": null,
+        "return_to": ""
+      }
+    ],
+    "execution_snapshots": [
+      {
+        "run_id": "66441730-5ddf-4d36-8da2-34edac288d24",
+        "step_id": "0",
+        "variant_used": "CODE_0A",
+        "code": "open_tab(\"reddit.com\")\nreturn {}",
+        "status": "success",
+        "result": {},
+        "error": null,
+        "execution_time": "2025-06-08 14:30:26",
+        "total_time": "0.419",
+        "return_to": ""
+      }
+    ],
+    "summarizer_snapshots": [
+      {
+        "run_id": "1d00edbe-c3f4-402e-8cd0-1101e6fe504d",
+        "input": {
+          "original_query": "Query 1: Open reddit.com and tell me what you see.",
+          "globals_schema": {
+            "memory": [
+              {
+                "score": 61.53846153846154,
+                "session_id": "be0e37b2-c3bb-4997-b149-3eb2f7f0cfaf",
+                "original_query": "Query 1: What is 4 * 4?",
+                "summary_output": "4 * 4 = 16",
+                "timestamp": "2025-05-19T05:55:46Z"
+              },
+              {
+                "score": 58.18181818181818,
+                "session_id": "27100044-4175-4482-9fd4-9598da73f529",
+                "original_query": "Query 1: What is the latest stock price of tata motors on nse?\nResponse 1: No meaningful information was found in the sources available. You may try rephrasing or expanding your query.\nQuery 2: I didn't get final stock price!\nResponse 2: I was unable to automatically extract the latest stock price of Tata Motors on NSE. Please review the following URLs for the information:\n\n*   [Google Finance](https://www.google.com/finance/quote/TATAMOTORS:NSE)\n*   [NSE India](https://www.nseindia.com/get-quotes/equity?symbol=TATAMOTORS)\n*   [Moneycontrol](https://www.moneycontrol.com/india/stockpricequote/auto-lcvshcvs/tatamotors/TM03)\nQuery 3: Can you do it for me again?\nResponse 3: Despite multiple attempts, I was unable to automatically extract the latest stock price of Tata Motors on the NSE. Please manually review the following URLs to find the information:\n\n*   [Google Finance](https://www.google.com/finance/quote/TATAMOTORS:NSE)\n*   [NSE India](https://www.nseindia.com/get-quotes/equity?symbol=TATAMOTORS)\n*   [Moneycontrol](https://www.moneycontrol.com/india/stockpricequote/auto-lcvshcvs/tatamotors/TM03)\nQuery 4: Can you tell me the URL failing information that you're seeing in your logs or memory?",
+                "summary_output": "I was unable to automatically extract the latest stock price of Tata Motors on the NSE after multiple attempts. For your convenience, please manually review the following URLs to find the information:\n\n*   [Google Finance](https://www.google.com/finance/quote/TATAMOTORS:NSE)\n*   [NSE India](https://www.nseindia.com/get-quotes/equity?symbol=TATAMOTORS)\n*   [Moneycontrol](https://www.moneycontrol.com/india/stockpricequote/auto-lcvshcvs/tatamotors/TM03)\n\nPlease note that I do not have access to logs for debugging the failure.",
+                "timestamp": "2025-05-19T06:08:44Z"
+              },
+              {
+                "score": 58.18181818181818,
+                "session_id": "54eff5d7-3437-4fff-8f7c-4b7f05de91e8",
+                "original_query": "Query 1: What are these articles talking about, tell me in detail: https://indianexpress.com/article/india/modi-france-visit-nuclear-reactors-missiles-engines-india-and-france-deepen-ties-9833093/, https://www.insightsonindia.com/2025/02/13/india-france-relations/,https://www.indiatoday.in/india/story/india-france-strengthen-defence-ties-with-air-maritime-cooperation-2679292-2025-02-13 and https://www.millenniumpost.in/big-stories/india-france-ties-reach-new-heights-as-modi-macron-seal-defence-trade-deals-598608",
+                "summary_output": "## \ud83c\uddee\ud83c\uddf3\ud83c\uddeb\ud83c\uddf7 India-France Relations: A Detailed Overview\n\nBased on recent reports, India and France have significantly strengthened their bilateral relations, particularly during PM Modi's visit to France. Key areas of cooperation include:\n\n### \ud83e\udd1d Defence Cooperation\n\n*   **Joint Production and Technology Transfer:** Focus on joint production, technology transfer, and advanced military platforms.\n*   **Scorpene Submarines:** Continued construction of Scorpene submarines with the integration of DRDO's Air Independent Propulsion (AIP) system.\n*   **Potential Procurement:** France considering the acquisition of India's Pinaka Multiple Barrel Rocket Launcher (MBRL).\n*   **Eurodrone MALE Program:** India included as an observer in the European drone program.\n*   **Naval Exercises:** Increased joint naval exercises and patrols to enhance maritime security in the Indo-Pacific.\n*   **FRIND-X:** Launch of France-India Defence Startup Excellence (FRIND-X) to connect startups and foster innovation in defence technology.\n\n### \u26a1 Nuclear Energy\n\n*   **Small Modular Reactors (SMRs) and Advanced Modular Reactors (AMRs):** Agreement to co-design, co-develop, and co-produce SMRs and AMRs.\n*   **Jaitapur Nuclear Plant:** Discussions and progress review on the long-pending Jaitapur project, emphasizing its role in India's clean energy transition.\n\n### \ud83e\udd16 Artificial Intelligence (AI)\n\n*   **India-France AI Roadmap:** Focus on developing safe, secure, and trustworthy AI, aligning with shared values.\n*   **AI Action Summit:** India proposed hosting the next AI summit in 2026, designated as the India-France Year of Innovation.\n\n### \ud83c\udf10 Economic and Cultural Ties\n\n*   **Startup Collaboration:** Inclusion of Indian startups in France's Station F incubator.\n*   **UPI Expansion:** Expansion of India's real-time payment system in France.\n*   **Young Professional Scheme:** Operationalization to promote legal mobility of professionals and students.\n\n### \ud83c\udf0f Indo-Pacific Cooperation\n\n*   **Triangular Development Cooperation:** Joint projects in third countries to support climate and SDG-focused initiatives in the Indo-Pacific region.\n\n**Sources:**\n*   [Indian Express](https://indianexpress.com/article/india/modi-france-visit-nuclear-reactors-missiles-engines-india-and-france-deepen-ties-9833093/)\n*   [Insights on India](https://www.insightsonindia.com/2025/02/13/india-france-relations/)\n*   [India Today](https://www.indiatoday.in/india/story/india-france-strengthen-defence-ties-with-air-maritime-cooperation-2679292-2025-02-13)\n*   [Millennium Post](https://www.millenniumpost.in/big-stories/india-france-ties-reach-new-heights-as-modi-macron-seal-defence-trade-deals-598608)\n\n**Overall:**\nIndia and France are strengthening ties across multiple sectors, enhancing their strategic partnership and global influence. However, challenges such as implementation delays, technological barriers, and geopolitical risks need to be addressed for sustained cooperation.",
+                "timestamp": "2025-05-19T01:46:25Z"
+              }
+            ]
+          },
+          "plan_graph": {
+            "directed": true,
+            "multigraph": false,
+            "graph": {},
+            "nodes": [
+              {
+                "data": {
+                  "index": "ROOT",
+                  "description": "initial query",
+                  "type": "ROOT",
+                  "status": "completed",
+                  "result": null,
+                  "conclusion": null,
+                  "error": null,
+                  "perception": {
+                    "entities": [
+                      "reddit.com"
+                    ],
+                    "result_requirement": "Description of the content on reddit.com",
+                    "original_goal_achieved": false,
+                    "local_goal_achieved": false,
+                    "confidence": "0.9",
+                    "reasoning": "The query requires opening a website and describing its content. This requires a tool to access the internet and extract the content from the webpage.",
+                    "local_reasoning": "The original query has just been received and no steps have been executed yet. Therefore, the goal is not yet achieved.",
+                    "last_tooluse_summary": "Not applicable",
+                    "solution_summary": "Not ready yet.",
+                    "route": "decision"
+                  },
+                  "from_step": null
+                },
+                "id": "ROOT"
+              },
+              {
+                "data": {
+                  "index": "0",
+                  "description": "Open reddit.com in a browser tab.",
+                  "type": "CODE",
+                  "status": "completed",
+                  "result": {},
+                  "conclusion": null,
+                  "error": null,
+                  "perception": {
+                    "entities": [
+                      "reddit.com"
+                    ],
+                    "result_requirement": "Description of the content on reddit.com",
+                    "original_goal_achieved": false,
+                    "local_goal_achieved": false,
+                    "confidence": "0.6",
+                    "reasoning": "The previous step opened reddit.com in a browser. The next logical step is to extract the content from the webpage and describe it. This requires a tool to extract text content from the opened browser. I'm routing to decision since a next tool step is necessary.",
+                    "local_reasoning": "The webpage has been opened in the previous step, but the content has not been extracted yet.",
+                    "last_tooluse_summary": "Browser tool opened reddit.com in a tab.",
+                    "solution_summary": "Not ready yet.",
+                    "route": "decision"
+                  },
+                  "from_step": "ROOT"
+                },
+                "id": "0"
+              },
+              {
+                "data": {
+                  "index": "1",
+                  "description": "Summarize the extracted content to describe what's on reddit.com",
+                  "type": "CODE",
+                  "status": "completed",
+                  "result": null,
+                  "conclusion": null,
+                  "error": null,
+                  "perception": {
+                    "entities": [
+                      "reddit.com",
+                      "content"
+                    ],
+                    "result_requirement": "Description of the content on reddit.com",
+                    "original_goal_achieved": false,
+                    "local_goal_achieved": false,
+                    "confidence": "0.3",
+                    "reasoning": "The last step attempted to summarize content, but resulted in a failure. Further tool-based steps are unlikely to succeed given the lack of extracted content. It's better to summarize based on the information available within the browser tool, or information the agent might be able to find about reddit.",
+                    "local_reasoning": "The summarization step failed. There is nothing to summarize based on the current execution. Fallback to general knowledge or available browser tool content about reddit.com, if available.",
+                    "last_tooluse_summary": "Summarization failed.",
+                    "solution_summary": "Not ready yet.",
+                    "route": "summarize",
+                    "instruction_to_summarize": "Summarize the general content and purpose of reddit.com, based on available information. If possible, describe the typical user experience and types of content found on the platform. Avoid any specific details since there's no access to live content. If browser content extraction is possible provide general summary of reddit.com from what is in the browser"
+                  },
+                  "from_step": "0"
+                },
+                "id": "1"
+              },
+              {
+                "data": {
+                  "index": "2",
+                  "description": "Summarize the content of the page.",
+                  "type": "CODE",
+                  "status": "Skipped",
+                  "result": null,
+                  "conclusion": null,
+                  "error": null,
+                  "perception": null,
+                  "from_step": "ROOT"
+                },
+                "id": "2"
+              }
+            ],
+            "links": [
+              {
+                "type": "normal",
+                "source": "ROOT",
+                "target": "0"
+              },
+              {
+                "type": "normal",
+                "source": "ROOT",
+                "target": "1"
+              },
+              {
+                "type": "normal",
+                "source": "ROOT",
+                "target": "2"
+              },
+              {
+                "type": "normal",
+                "source": "0",
+                "target": "1"
+              }
+            ]
+          },
+          "perception": {
+            "entities": [
+              "reddit.com",
+              "content"
+            ],
+            "result_requirement": "Description of the content on reddit.com",
+            "original_goal_achieved": false,
+            "local_goal_achieved": false,
+            "confidence": "0.3",
+            "reasoning": "The last step attempted to summarize content, but resulted in a failure. Further tool-based steps are unlikely to succeed given the lack of extracted content. It's better to summarize based on the information available within the browser tool, or information the agent might be able to find about reddit.",
+            "local_reasoning": "The summarization step failed. There is nothing to summarize based on the current execution. Fallback to general knowledge or available browser tool content about reddit.com, if available.",
+            "last_tooluse_summary": "Summarization failed.",
+            "solution_summary": "Not ready yet.",
+            "route": "summarize",
+            "instruction_to_summarize": "Summarize the general content and purpose of reddit.com, based on available information. If possible, describe the typical user experience and types of content found on the platform. Avoid any specific details since there's no access to live content. If browser content extraction is possible provide general summary of reddit.com from what is in the browser"
+          }
+        },
+        "summary_output": "Reddit is a popular social media platform and online community where users can share content, engage in discussions, and vote on submissions. It is organized into various user-created communities called \"subreddits,\" each focusing on a specific topic, interest, or theme. Users can submit posts, which can include text, images, videos, or links, and other users can comment on these posts and vote them up or down. The voting system determines the visibility and ranking of posts within subreddits and on the site's front page. Reddit is known for its diverse range of communities, user-generated content, and active discussions. Due to technical difficulties, a live summary of the front page is unavailable.",
+        "success": true,
+        "error": null,
+        "timestamp": "2025-06-08T08:59:44Z",
+        "return_to": ""
+      }
+    ],
+    "final_summary": "Reddit is a popular social media platform and online community where users can share content, engage in discussions, and vote on submissions. It is organized into various user-created communities called \"subreddits,\" each focusing on a specific topic, interest, or theme. Users can submit posts, which can include text, images, videos, or links, and other users can comment on these posts and vote them up or down. The voting system determines the visibility and ranking of posts within subreddits and on the site's front page. Reddit is known for its diverse range of communities, user-generated content, and active discussions. Due to technical difficulties, a live summary of the front page is unavailable.",
+    "status": "success",
+    "completed_at": "2025-06-08T09:00:43.654100"
+  },
+  "status": "success",
+  "final_step_id": "1",
+  "reason": "Summarized successfully",
+  "timestamp": "2025-06-08T09:00:43.655655",
+  "original_query": "Query 1: Open reddit.com and tell me what you see.",
+  "final_summary": "Reddit is a popular social media platform and online community where users can share content, engage in discussions, and vote on submissions. It is organized into various user-created communities called \"subreddits,\" each focusing on a specific topic, interest, or theme. Users can submit posts, which can include text, images, videos, or links, and other users can comment on these posts and vote them up or down. The voting system determines the visibility and ranking of posts within subreddits and on the site's front page. Reddit is known for its diverse range of communities, user-generated content, and active discussions. Due to technical difficulties, a live summary of the front page is unavailable."
+}

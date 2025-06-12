@@ -1,0 +1,527 @@
+{
+  "form_url_0A": "https://formsmarts.com/html-form-example",
+  "page_structure_1A": {
+    "page_structure": {
+      "total_interactive_elements": 49,
+      "categories": {
+        "navigation": 41,
+        "forms": 8,
+        "buttons": 0
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "content": "Web Form Example"
+      },
+      {
+        "type": "text",
+        "content": "[Make a form with FormSmarts, the online form builder & web form platform]"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 1,
+        "text": "Features",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 2,
+        "text": "Pricing",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 3,
+        "text": "Blog",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 4,
+        "text": "Sign Up",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 39,
+        "text": "My Forms",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 6,
+        "text": "Help",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "text",
+        "content": "[Search]"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "content": "Online Form Examples"
+      },
+      {
+        "type": "paragraph",
+        "content": "These are example web forms built with FormSmarts form creator. You could get the same forms on your site in just minutes."
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 8,
+        "text": "Create an Account Now",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 9,
+        "text": "Contact Form",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 10,
+        "text": "Payment Form",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 11,
+        "text": "File Upload",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 12,
+        "text": "E-Signature",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 13,
+        "text": "Save & Resume Form",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 14,
+        "text": "Booking Form",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 15,
+        "text": "Survey",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "content": "Contact Form Example Add a contact form to your site in minutes!"
+      },
+      {
+        "type": "paragraph",
+        "content": "Creating a contact form or feedback form like the one found on most sites is quick and easy with FormSmarts."
+      },
+      {
+        "type": "text",
+        "content": "And, best of all,"
+      },
+      {
+        "type": "paragraph",
+        "content": ". You can create simple forms for free with FormSmarts free tier."
+      },
+      {
+        "type": "text",
+        "content": "Create a form."
+      },
+      {
+        "type": "text",
+        "content": "FormSmarts allows you to make a contact form"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 16,
+        "text": "in a few clicks",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "text",
+        "content": "with our online"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 17,
+        "text": "form builder",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "text",
+        "content": "Publish it."
+      },
+      {
+        "type": "paragraph",
+        "content": "FormSmarts allows you to embed a form directly onto your site, as with the example below. All you need to do is post the embed code provided by the form builder to your site. Each form also comes with its own FormSmarts.com and shortened URL, so you can link to your form, share it on Facebook, or use the form even if you don't have a website."
+      },
+      {
+        "type": "text",
+        "content": "Receive response in your inbox."
+      },
+      {
+        "type": "paragraph",
+        "content": "Receive form responses by email or collect form entries on the cloud and generate an Excel report."
+      },
+      {
+        "type": "text",
+        "content": "Like all FormSmarts forms you get:"
+      },
+      {
+        "type": "text",
+        "content": "Spam protection"
+      },
+      {
+        "type": "text",
+        "content": "Uncompromising privacy"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 30,
+        "text": "Feedback",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 31,
+        "text": "Join us on Facebook",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 32,
+        "text": "Join us on Instagram",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 33,
+        "text": "Follow @FormSmarts on Twitter",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 34,
+        "text": "Visit our YouTube channel",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 35,
+        "text": "Join us on LinkedIn",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "text",
+        "content": "Stay up to date with our latest news"
+      },
+      {
+        "type": "interactive",
+        "element_type": "text_input",
+        "id": 38,
+        "text": "Subscribe Now",
+        "action": "click_element_by_index",
+        "category": "form"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "content": "My FormSmarts"
+      },
+      {
+        "type": "text",
+        "content": "[My Forms]"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 40,
+        "text": "My Reports",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 41,
+        "text": "My Account",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "heading",
+        "level": 2,
+        "content": "Help"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 42,
+        "text": "Help Resources",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 43,
+        "text": "Registration Form",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 44,
+        "text": "E-Signature",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 45,
+        "text": "Form API",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 46,
+        "text": "Webhook",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 47,
+        "text": "Create a PayPal Form",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 48,
+        "text": "Make a File Upload Form",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 49,
+        "text": "Export a Form to Excel",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 50,
+        "text": "Create a Secure Form",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 53,
+        "text": "About FormSmarts",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 51,
+        "text": "Terms of Service",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 52,
+        "text": "Privacy Policy",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "text",
+        "content": "[About FormSmarts]"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 54,
+        "text": "Report Abuse",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 55,
+        "text": "Contact Support",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 56,
+        "text": "Service Health",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 57,
+        "text": "International",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "interactive",
+        "element_type": "nav_link",
+        "id": 58,
+        "text": "Syronex",
+        "action": "click_element_by_index",
+        "category": "navigation"
+      },
+      {
+        "type": "section",
+        "content": "Additional Interactive Elements",
+        "level": 2
+      },
+      {
+        "type": "interactive",
+        "element_type": "text_input",
+        "id": 19,
+        "text": "Your first name (u_RYx_4607)",
+        "action": "input_text",
+        "category": "form"
+      },
+      {
+        "type": "interactive",
+        "element_type": "text_input",
+        "id": 21,
+        "text": "Your last name (u_RYx_338354)",
+        "action": "input_text",
+        "category": "form"
+      },
+      {
+        "type": "interactive",
+        "element_type": "email_input",
+        "id": 23,
+        "text": "Your email address (u_RYx_4608)",
+        "action": "input_text",
+        "category": "form"
+      },
+      {
+        "type": "interactive",
+        "element_type": "dropdown",
+        "id": 25,
+        "text": "Select U Ryx 338367 (u_RYx_338367)",
+        "action": "select_dropdown_option",
+        "category": "form",
+        "options_count": 4,
+        "has_options": true,
+        "sample_options": [
+          "Select an option:",
+          "Sales Inquiry",
+          "Support Inquiry",
+          "Website Feedback"
+        ]
+      },
+      {
+        "type": "interactive",
+        "element_type": "text_input",
+        "id": 27,
+        "text": "Your comment (u_RYx_4609)",
+        "action": "input_text",
+        "category": "form"
+      },
+      {
+        "type": "interactive",
+        "element_type": "text_input",
+        "id": 28,
+        "text": "Submit",
+        "action": "click_element_by_index",
+        "category": "form"
+      },
+      {
+        "type": "interactive",
+        "element_type": "email_input",
+        "id": 37,
+        "text": "Enter your email address (pf_f2)",
+        "action": "input_text",
+        "category": "form"
+      }
+    ]
+  },
+  "form_data_2A": {
+    "19": "John",
+    "21": "Doe",
+    "23": "john.doe@example.com",
+    "25": "Sales Inquiry",
+    "27": "This is a sample comment."
+  }
+}
