@@ -9,10 +9,12 @@ from agent.agentSession import AgentSession
 from memory.memory_search import MemorySearch
 from action.execute_step import execute_step_with_mode
 from utils.utils import log_step, log_error, save_final_plan, log_json_block
+from agent.browser_agent import BrowserAgent
 
 class Route:
     SUMMARIZE = "summarize"
     DECISION = "decision"
+    BROWSER = "browser"  # <-- Add this line
 
 class StepType:
     ROOT = "ROOT"
@@ -20,13 +22,14 @@ class StepType:
 
 
 class AgentLoop:
-    def __init__(self, perception_prompt, decision_prompt, summarizer_prompt, multi_mcp, strategy="exploratory"):
+    def __init__(self, perception_prompt, decision_prompt, summarizer_prompt, browser_prompt_path, multi_mcp, strategy="exploratory"):
         self.perception = Perception(perception_prompt)
         self.decision = Decision(decision_prompt, multi_mcp)
         self.summarizer = Summarizer(summarizer_prompt)
         self.multi_mcp = multi_mcp
         self.strategy = strategy
         self.status: str = "in_progress"
+        self.browser_agent = BrowserAgent(browser_prompt_path=browser_prompt_path, multi_mcp=multi_mcp)
 
     async def run(self, query: str):
         self._initialize_session(query)
@@ -44,6 +47,29 @@ class AgentLoop:
 
         if self.status == "success":
             return self.final_output
+        
+        if self.p_out.get("route") == Route.BROWSER:
+        # Extract the URL from perception output (entities or a dedicated field)
+            url = None
+            for entity in self.p_out.get("entities", []):
+                if isinstance(entity, str) and entity.startswith("http"):
+                    url = entity
+                    break
+            if not url:
+                log_error("No URL found for BrowserAgent in perception output.")
+                return "BrowserAgent could not proceed: No URL found."
+
+            browser_instruction = {"url": url}
+            browser_result = await self.browser_agent.run(browser_instruction, session=self.session)
+            log_json_block("📌 BrowserAgent Result", browser_result)
+            if browser_result["summary"]["status"] == "success":
+                self.status = "success"
+                self.final_output = browser_result["summary"]
+                return self.final_output
+            else:
+                # Optionally, handle failure, fallback, or replan
+                log_error("BrowserAgent failed to complete the task.")
+                return browser_result["summary"]
 
         return await self._handle_failure()
 
