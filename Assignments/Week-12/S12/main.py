@@ -57,7 +57,10 @@ async def interactive() -> None:
 
             try:
                 response = await loop.run(full_query)  # 🔄 stateless loop sees full pseudo-history
-                conversation_history.append((query, response.strip()))
+                if isinstance(response, str):
+                    conversation_history.append((query, response.strip()))
+                else:
+                    conversation_history.append((query, response))
                 log_step("Agent Resting now", symbol="😴")
             except Exception as e:
                 if "Unknown SSE event" in str(e):

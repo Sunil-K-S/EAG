@@ -30,6 +30,7 @@ from browserMCP.controller.views import (
 	SearchGoogleAction,
 	SendKeysAction,
 	SwitchTabAction,
+	SelectDropdownOptionAction,
 )
 from browserMCP.utils import time_execution_sync
 
@@ -170,17 +171,34 @@ class Controller(Generic[Context]):
 			param_model=InputTextAction,
 		)
 		async def input_text(params: InputTextAction, browser_session: BrowserSession, has_sensitive_data: bool = False):
-			if params.index not in await browser_session.get_selector_map():
-				raise Exception(f'Element index {params.index} does not exist - retry or use alternative actions')
-
-			element_node = await browser_session.get_dom_element_by_index(params.index)
+			selector_map = await browser_session.get_selector_map()
+			print(f"[DEBUG] Selector map before input_text: {selector_map}")
+			element_node = None
+			# Support attribute-based selection
+			attribute = getattr(params, 'attribute', None)
+			attribute_value = getattr(params, 'attribute_value', None)
+			if attribute and attribute_value:
+				print(f"[DEBUG] Attempting attribute-based selection: {attribute}={attribute_value}")
+				for idx, elem in selector_map.items():
+					elem_attr = elem.get(attribute)
+					if elem_attr == attribute_value:
+						element_node = await browser_session.get_dom_element_by_index(idx)
+						print(f"[DEBUG] Found element by {attribute}={attribute_value} at index {idx}: {element_node}")
+						break
+				if not element_node:
+					raise Exception(f'Element with {attribute}={attribute_value} not found')
+			else:
+				if params.index not in selector_map:
+					raise Exception(f'Element index {params.index} does not exist - retry or use alternative actions')
+				element_node = await browser_session.get_dom_element_by_index(params.index)
+				print(f"[DEBUG] Targeting element for index {params.index}: {element_node}")
 			await browser_session._input_text_element_node(element_node, params.text)
 			if not has_sensitive_data:
-				msg = f'⌨️  Input {params.text} into index {params.index}'
+				msg = f'⌨️  Input {params.text} into index {getattr(params, "index", "?")}'
 			else:
-				msg = f'⌨️  Input sensitive data into index {params.index}'
+				msg = f'⌨️  Input sensitive data into index {getattr(params, "index", "?")}'
 			logger.info(msg)
-			logger.debug(f'Element xpath: {element_node.xpath}')
+			logger.debug(f'Element xpath: {getattr(element_node, "xpath", None)}')
 			return ActionResult(extracted_content=msg, include_in_memory=True)
 
 		# Save PDF
@@ -468,13 +486,14 @@ class Controller(Generic[Context]):
 
 		@self.registry.action(
 			description='Select dropdown option for interactive element index by the text of the option you want to select',
+			param_model=SelectDropdownOptionAction,
 		)
 		async def select_dropdown_option(
-			index: int,
-			text: str,
+			params: SelectDropdownOptionAction,
 			browser_session: BrowserSession,
 		) -> ActionResult:
-			"""Select dropdown option by the text of the option you want to select"""
+			index = params.index
+			text = params.option_text
 			page = await browser_session.get_current_page()
 			selector_map = await browser_session.get_selector_map()
 			dom_element = selector_map[index]

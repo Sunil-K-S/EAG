@@ -1314,6 +1314,24 @@
       for (const name of attributeNames) {
         nodeData.attributes[name] = node.getAttribute(name);
       }
+      // Patch: Always include these key attributes if present
+      const extraAttrs = [
+        'name', 'id', 'placeholder', 'type', 'value', 'autocomplete',
+        'aria-label', 'aria-labelledby', 'class'
+      ];
+      for (const attr of extraAttrs) {
+        if (!(attr in nodeData.attributes) && node.hasAttribute && node.hasAttribute(attr)) {
+          nodeData.attributes[attr] = node.getAttribute(attr);
+        }
+      }
+      // Include all data-* attributes
+      if (node.hasAttribute) {
+        for (const name of attributeNames) {
+          if (name.startsWith('data-')) {
+            nodeData.attributes[name] = node.getAttribute(name);
+          }
+        }
+      }
     }
 
     let nodeWasHighlighted = false;

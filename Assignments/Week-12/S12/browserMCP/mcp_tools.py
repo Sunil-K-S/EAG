@@ -94,7 +94,9 @@ def get_tools() -> list[Tool]:
                 "type": "object",
                 "properties": {
                     "index": {"type": "integer", "description": "Element index"},
-                    "text": {"type": "string", "description": "Text to input"}
+                    "text": {"type": "string", "description": "Text to input"},
+                    "attribute": {"type": "string", "description": "Attribute to use for selection"},
+                    "attribute_value": {"type": "string", "description": "Value of the attribute for selection"}
                 },
                 "required": ["index", "text"]
             }
@@ -356,7 +358,12 @@ async def handle_tool_call(name: str, arguments: dict) -> list[dict]:
             return [{"type": "text", "text": result.content if result.success else result.error}]
             
         elif name == "input_text":
-            input_obj = InputTextAction(index=arguments["index"], text=arguments["text"])
+            input_obj = InputTextAction(
+                index=arguments["index"],
+                text=arguments["text"],
+                attribute=arguments.get("attribute"),
+                attribute_value=arguments.get("attribute_value")
+            )
             result = await execute_controller_action("input_text", input_obj)
             return [{"type": "text", "text": result.content if result.success else result.error}]
             

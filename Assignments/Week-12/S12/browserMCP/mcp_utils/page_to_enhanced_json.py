@@ -138,6 +138,11 @@ def extract_all_interactive_elements(structured_result, state) -> Dict[int, Dict
     for form_item in data.get('forms', []):
         elem_id = form_item['id']
         position = clickable_positions.get(elem_id, {})
+        # PATCH: include DOM attributes if present
+        dom_attrs = {}
+        for attr in ["name", "id", "placeholder", "type"]:
+            if attr in form_item:
+                dom_attrs[attr] = form_item[attr]
         interactive_map[elem_id] = {
             'type': get_form_element_type(form_item),
             'id': elem_id,
@@ -148,7 +153,8 @@ def extract_all_interactive_elements(structured_result, state) -> Dict[int, Dict
             'options_count': len(form_item.get('options', [])) if form_item.get('options') else None,
             'x': position.get('x', 0),
             'y': position.get('y', 0),
-            'clickable_text': position.get('text', form_item['desc'])
+            'clickable_text': position.get('text', form_item['desc']),
+            **dom_attrs
         }
     
     # Extract button elements

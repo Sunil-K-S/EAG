@@ -1,0 +1,28 @@
+{
+  "personal": {
+    "first_name": "John",
+    "last_name": "Doe",
+    "full_name": "John Doe",
+    "email": "john.doe@example.com",
+    "phone": "+1-234-567-8900",
+    "address": {
+      "street": "123 Main St",
+      "city": "Anytown",
+      "state": "CA",
+      "zip": "12345",
+      "country": "USA"
+    }
+  },
+  "professional": {
+    "company": "Example Corp",
+    "job_title": "Software Engineer",
+    "department": "Engineering",
+    "work_email": "john.doe@example.com",
+    "work_phone": "+1-234-567-8901"
+  },
+  "preferences": {
+    "language": "English",
+    "timezone": "UTC-8",
+    "date_format": "MM/DD/YYYY"
+  }
+}

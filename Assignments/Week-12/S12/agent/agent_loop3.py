@@ -39,17 +39,8 @@ class AgentLoop:
             return await self._summarize()
 
         # ✅ Missing early exit guard added
-        if self.p_out.get("route") != Route.DECISION:
-            log_error("🚩 Invalid perception route. Exiting.")
-            return "Summary generation failed."
-
-        await self._run_decision_loop()
-
-        if self.status == "success":
-            return self.final_output
-        
         if self.p_out.get("route") == Route.BROWSER:
-        # Extract the URL from perception output (entities or a dedicated field)
+            # Extract the URL from perception output (entities or a dedicated field)
             url = None
             for entity in self.p_out.get("entities", []):
                 if isinstance(entity, str) and entity.startswith("http"):
@@ -59,7 +50,10 @@ class AgentLoop:
                 log_error("No URL found for BrowserAgent in perception output.")
                 return "BrowserAgent could not proceed: No URL found."
 
-            browser_instruction = {"url": url}
+            browser_instruction = {
+                "url": url,
+                "goal": self.query
+            }
             browser_result = await self.browser_agent.run(browser_instruction, session=self.session)
             log_json_block("📌 BrowserAgent Result", browser_result)
             if browser_result["summary"]["status"] == "success":
@@ -67,11 +61,16 @@ class AgentLoop:
                 self.final_output = browser_result["summary"]
                 return self.final_output
             else:
-                # Optionally, handle failure, fallback, or replan
                 log_error("BrowserAgent failed to complete the task.")
                 return browser_result["summary"]
 
-        return await self._handle_failure()
+        elif self.p_out.get("route") == Route.DECISION:
+            await self._run_decision_loop()
+            if self.status == "success":
+                return self.final_output
+        else:
+            log_error("🚩 Invalid perception route. Exiting.")
+            return "Summary generation failed."
 
     def _initialize_session(self, query):
         self.session_id = str(uuid.uuid4())

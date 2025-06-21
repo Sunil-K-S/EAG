@@ -15,6 +15,8 @@ class InputTextAction(BaseModel):
 	index: int
 	text: str
 	xpath: str | None = None
+	attribute: str | None = None
+	attribute_value: str | None = None
 
 class DoneAction(BaseModel):
 	text: str
@@ -95,7 +97,7 @@ class GetDropdownOptionsAction(BaseModel):
 
 class SelectDropdownOptionAction(BaseModel):
 	index: int
-	text: str
+	option_text: str
 
 class GoogleSheetsRangeAction(BaseModel):
 	cell_or_range: str
