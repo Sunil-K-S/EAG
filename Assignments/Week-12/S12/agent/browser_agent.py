@@ -143,15 +143,17 @@ class BrowserAgent:
             return {"error": str(e)}
 
     FIELD_TYPE_EXAMPLES = {
-        "email": "test@example.com",
+        "email": "test11@example.com",
         "name": "John Doe",
         "first": "John",
         "last": "Doe",
-        "phone": "123-456-7890",
+        "phone": "1234567890",
+        "mobile": "1234567890",
         "address": "123 Main St",
         "comment": "This is a sample comment.",
         "message": "Hello, this is a test.",
         "inquiry": "Sales Inquiry",
+        "password": "Test@1234",
         "default": "Sample Value"
     }
 
@@ -178,40 +180,33 @@ class BrowserAgent:
             elements = perception.get("interactive", [])
         # Log all elements for debugging
         for element in elements:
-            print(f"[DEBUG] Full element: {element}")
-            element_type = (element.get("type", "") or "").lower()
-            element_id = element.get("id", "")
-            element_name = element.get("name", "")
-            element_label = element.get("label", "")
-            element_desc = element.get("desc", "")
-            value = self.personal_info.match_field(element_label or element_name or element_desc)
-            # Debug log for each field
-            print(f"[DEBUG] Planning input for id={element_id}, label={element_label}, name={element_name}, desc={element_desc}, type={element_type}, value={value}")
-            # --- FORCE attribute-based selection for all input_text actions ---
-            attr = None
-            attr_value = None
-            if element.get("name") and isinstance(element["name"], str):
-                attr = "name"
-                attr_value = element["name"]
-            elif element.get("id") and isinstance(element["id"], str):
-                attr = "id"
-                attr_value = element["id"]
-            elif element.get("placeholder") and isinstance(element["placeholder"], str):
-                attr = "placeholder"
-                attr_value = element["placeholder"]
-            args = {
-                "index": element_id,
-                "text": value
-            }
-            if attr and attr_value:
-                args["attribute"] = attr
-                args["attribute_value"] = attr_value
-            print(f"[DEBUG] Planned input_text args: {args}")
-            if value and (element_type in ("input", "textarea") or element.get("action") == "input_text"):
+            element_id = element.get("id")
+            element_type = element.get("type") or element.get("action")
+            desc = (element.get("desc", "") or "").lower()
+            label = (element.get("label", "") or "").lower()
+            name = (element.get("name", "") or "").lower()
+            # Try to get value and score from personal_info
+            value, score = self.personal_info.match_field(desc + " " + label + " " + name)
+            # Only use if score is high enough
+            field_type = self.infer_field_type(desc + " " + label + " " + name)
+            if not value or value == "Sample Value" or score < 0.7:
+                value = self.FIELD_TYPE_EXAMPLES.get(field_type, None)
+            if not value:
+                import random, string
+                if field_type in ["phone", "mobile"]:
+                    value = ''.join(random.choices('0123456789', k=10))
+                else:
+                    value = ''.join(random.choices(string.ascii_letters + string.digits, k=8))
+            # Plan input for text fields
+            if element_type in ("input_text", "text", "textarea"):
                 plan.append({
                     "action": "input_text",
-                    "arguments": args
+                    "arguments": {
+                        "index": element_id,
+                        "text": value
+                    }
                 })
+                print(f"[DEBUG] Planned input_text args: {{'index': {element_id}, 'text': '{value}'}} (score={score})")
             elif (element_type in ("select", "select_dropdown_option") or element.get("action") == "select_dropdown_option"):
                 options = element.get('options', [])
                 print(f"[DEBUG] Select field options for id={element_id}: {options}")
@@ -332,24 +327,20 @@ class BrowserAgent:
         return results
 
     async def _check_goal(self, url: str, session: Optional[AgentSession] = None) -> dict:
-        """Enhanced goal checking with UI state analysis."""
+        """Enhanced goal checking with UI state analysis and URL change detection."""
         log_step("[BrowserAgent] Checking goal achievement", symbol="✅")
-        
         # Re-perceive UI
         perception = await self._perceive_ui(url, session=session)
-        
         # Take screenshot for verification
         screenshot = await self.multi_mcp.call_tool(
             tool_name="take_screenshot",
             arguments={}
         )
-        
-        # Check for success indicators
+        # Check for success indicators in content
         content = perception.get("content", [])
         success_indicators = [
             "thank you", "success", "submitted", "confirmation", "received"
         ]
-        
         confirmation = None
         for element in content:
             text = (element.get("text", "") or "").lower()
@@ -357,30 +348,39 @@ class BrowserAgent:
                 confirmation = element.get("text")
                 if isinstance(confirmation, dict) and 'text' in confirmation:
                     confirmation = confirmation['text']
-                print(f"[DEBUG] confirmation type before strip: {type(confirmation)}, value: {confirmation}")
                 if isinstance(confirmation, str):
                     confirmation = confirmation.strip()
-                print(f"[DEBUG] confirmation type after strip: {type(confirmation)}, value: {confirmation}")
                 break
-        
-        goal_achieved = confirmation is not None
-        
+        # Additional: Check for confirmation element by class/id
+        if not confirmation:
+            for element in content:
+                for attr in ["class", "id"]:
+                    val = (element.get(attr, "") or "").lower()
+                    if any(word in val for word in ["success", "thank", "confirm", "submitted"]):
+                        confirmation = f"Confirmation element found: {attr}={val}"
+                        break
+                if confirmation:
+                    break
+        # Additional: Check if URL has changed (redirect after submit)
+        current_url = perception.get("url", url)
+        url_changed = (current_url != url)
+        if url_changed and not confirmation:
+            confirmation = f"URL changed after submit: {current_url}"
+        goal_achieved = confirmation is not None or url_changed
         result = {
             "goal_achieved": goal_achieved,
             "confirmation": confirmation,
+            "url_changed": url_changed,
             "screenshot": screenshot,
             "perception": perception
         }
-        
         log_json_block("Goal Check Result", result)
-        
         if session:
             session.add_summarizer_snapshot({
                 "phase": "browser_agent_goal_check",
                 "input": {"url": url},
                 "output": result
             })
-        
         return result
 
     async def run(self, instruction: Dict[str, Any], session: Optional[AgentSession] = None) -> Dict[str, Any]:

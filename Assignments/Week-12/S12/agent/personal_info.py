@@ -114,8 +114,8 @@ class PersonalInfo:
                 form_data[field] = value
         return form_data
 
-    def match_field(self, field_label: str) -> str:
-        """Dynamically match a field label/name to the best key in personal info using fuzzy matching."""
+    def match_field(self, field_label: str) -> tuple[str, float]:
+        """Dynamically match a field label/name to the best key in personal info using fuzzy matching. Returns (value, score)."""
         # Normalize label: remove anything in parentheses and common prefixes
         field_label = (field_label or "").lower()
         field_label = re.sub(r"\(.*?\)", "", field_label)
@@ -142,7 +142,7 @@ class PersonalInfo:
                 value = self.info
                 for part in info_key.split('.'):
                     value = value.get(part, {})
-                return value if isinstance(value, str) else "Sample Value"
+                return (value if isinstance(value, str) else "Sample Value", 1.0)
 
         # Fuzzy matching fallback
         all_keys = []
@@ -164,5 +164,5 @@ class PersonalInfo:
         if best_score > 0.0:
             for key, value in all_keys:
                 if key == best_key:
-                    return value
-        return "Sample Value" 
+                    return (value, best_score)
+        return ("Sample Value", 0.0) 
