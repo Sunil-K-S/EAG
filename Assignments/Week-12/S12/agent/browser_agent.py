@@ -167,6 +167,9 @@ class BrowserAgent:
     def _plan_actions(self, perception: dict, instruction: dict, session: Optional[AgentSession] = None) -> list:
         """Dynamic planning based on UI state and goal, with no hardcoded field names."""
         log_step("[BrowserAgent] Planning actions", symbol="📝")
+        # Debug log for raw_interactive and interactive
+        print("[DEBUG] raw_interactive:", perception.get("raw_interactive"))
+        print("[DEBUG] interactive:", perception.get("interactive"))
         plan = []
         # Prefer structured fields if available
         elements = []
@@ -176,6 +179,12 @@ class BrowserAgent:
                 elements.extend(raw["forms"])
             if "buttons" in raw and isinstance(raw["buttons"], list):
                 elements.extend(raw["buttons"])
+            # Also include navigation elements for heuristic checkbox detection
+            if "nav" in raw and isinstance(raw["nav"], list):
+                for nav_el in raw["nav"]:
+                    # Avoid duplicates by id
+                    if not any(e.get("id") == nav_el.get("id") for e in elements):
+                        elements.append(nav_el)
         if not elements:
             elements = perception.get("interactive", [])
         # Log all elements for debugging
@@ -220,6 +229,25 @@ class BrowserAgent:
                         "option_text": option_to_use
                     }
                 })
+        # Collect checkboxes to click before submit
+        print("[DEBUG] All elements for planning:")
+        for element in elements:
+            print(element)
+        checkboxes_to_click = []
+        for element in elements:
+            element_id = element.get("id")
+            element_type = (element.get("type") or element.get("action") or "").lower()
+            desc = (element.get("desc", "") or "").lower()
+            label = (element.get("label", "") or "").lower()
+            name = (element.get("name", "") or "").lower()
+            # Detect likely mandatory checkboxes
+            if element_type == "checkbox" or "checkbox" in desc or "checkbox" in label or "checkbox" in name:
+                keywords = ["agree", "terms", "accept", "consent", "required"]
+                is_optional = "optional" in desc or "optional" in label or "optional" in name
+                print(f"[DEBUG] Checkbox candidate: id={element_id}, desc={desc}, label={label}, name={name}")
+                if any(k in desc or k in label or k in name for k in keywords) and not is_optional:
+                    print(f"[DEBUG] Checkbox selected for clicking: id={element_id}")
+                    checkboxes_to_click.append(element_id)
         # Button logic: log and fallback
         button_candidates = []
         for element in elements:
@@ -246,7 +274,17 @@ class BrowserAgent:
                 "action": "click_element_by_index",
                 "arguments": {"index": button_candidates[0]["id"]}
             })
-        log_json_block("Planned Actions", plan)
+        # --- ENSURE CHECKBOX CLICKS ARE IN PLAN BEFORE SUBMIT ---
+        checkbox_click_steps = [
+            {"action": "click_element_by_index", "arguments": {"index": checkbox_id}}
+            for checkbox_id in checkboxes_to_click
+        ]
+        # Remove any duplicate checkbox clicks already in the plan
+        plan = [step for step in plan if not (step["action"] == "click_element_by_index" and step["arguments"]["index"] in checkboxes_to_click)]
+        # Insert all checkbox clicks at the start of the plan
+        plan = checkbox_click_steps + plan
+        print("[DEBUG] Final planned actions after forced checkbox prepend:", plan)
+        # --------------------------------------------------------
         if session:
             session.add_decision_snapshot({
                 "phase": "browser_agent_planning",
@@ -262,6 +300,7 @@ class BrowserAgent:
         
         for step in plan:
             try:
+                print(f"[DEBUG] Executing action: {step['action']} with arguments: {step['arguments']}")
                 # Execute action
                 result = await self.multi_mcp.call_tool(
                     tool_name=step["action"],
@@ -383,6 +422,39 @@ class BrowserAgent:
             })
         return result
 
+    def _generate_markdown_summary(self, url, plan, execution_results, goal_check):
+        lines = [f"## BrowserAgent Execution Summary",
+                 f"**URL:** {url}",
+                 f"\n### Actions Performed:"]
+        for step, result in zip(plan, execution_results):
+            action = step.get("action")
+            args = step.get("arguments", {})
+            if action == "input_text":
+                val = args.get("text", "")
+                if "pass" in (args.get("label", "") or "") or "pass" in (args.get("name", "") or ""):
+                    val = "******"
+                lines.append(f"- Input `{val}` into field with index `{args.get('index')}`")
+            elif action == "select_dropdown_option":
+                lines.append(f"- Selected option `{args.get('option_text')}` in dropdown with index `{args.get('index')}`")
+            elif action == "click_element_by_index":
+                lines.append(f"- Clicked button with index `{args.get('index')}`")
+            else:
+                lines.append(f"- {action} with args {args}")
+        lines.append(f"\n### Final Status: **{'Success' if goal_check.get('goal_achieved') else 'Failure'}**")
+        if goal_check.get('confirmation'):
+            lines.append(f"**Confirmation:** {goal_check.get('confirmation')}")
+        if goal_check.get('url_changed'):
+            lines.append(f"**URL changed after submit:** {goal_check.get('url_changed')}")
+        return "\n".join(lines)
+
+    def _get_code_variants(self, plan):
+        """For each step, return a single variant (A) as the step itself."""
+        variants = {}
+        for idx, step in enumerate(plan):
+            step_id = f"STEP_{idx}"
+            variants[step_id] = {f"CODE_{step_id}A": step}
+        return variants
+
     async def run(self, instruction: Dict[str, Any], session: Optional[AgentSession] = None) -> Dict[str, Any]:
         """Main execution loop: perceive and plan once, execute full plan, only replan on failure or route change."""
         log_step("[BrowserAgent] Starting run", symbol="→")
@@ -411,84 +483,66 @@ class BrowserAgent:
             execution_results = []
             early_exit = False
             filled_indices = set()
-            while True:
-                # Plan once per loop (replan only on failure)
-                plan = self._plan_actions(perception, instruction, session=session)
-                plan = [step for step in plan if step["arguments"].get("index") not in filled_indices]
-                log_json_block("[DEBUG] Plan for this loop", plan)
-                if not plan:
-                    log_step("[DEBUG] No more actions to execute. Exiting main loop.")
-                    break
-                code_variants = {}
-                for idx, step in enumerate(plan):
-                    step_id = f"STEP_{idx}"
-                    ctx.add_step(step_id, description=step["action"], step_type="CODE", from_node="ROOT")
-                    code_variants[step_id] = {
-                        f"CODE_{step_id}A": step,
-                        f"CODE_{step_id}B": step,
-                        f"CODE_{step_id}C": step
-                    }
-                # Execute the full plan in sequence
-                for idx, step in enumerate(plan):
-                    step_id = f"STEP_{idx}"
-                    variants = code_variants.get(step_id, {})
-                    variant_success = False
-                    for suffix in ["A", "B", "C"]:
-                        variant_key = f"CODE_{step_id}{suffix}"
-                        if variant_key not in variants:
-                            continue
-                        variant_step = variants[variant_key]
-                        try:
-                            result = await self.multi_mcp.call_tool(
-                                tool_name=variant_step["action"],
-                                arguments=variant_step["arguments"]
-                            )
-                            ctx.update_step_result(step_id, self.to_dict(result))
-                            execution_results.append({"step": variant_step, "variant": variant_key, "result": self.to_dict(result)})
-                            log_json_block(f"[DEBUG] Success: Step {step_id} Variant {variant_key}", result)
-                            variant_success = True
-                            filled_indices.add(variant_step["arguments"].get("index"))
-                            break
-                        except Exception as e:
-                            log_error(f"[BrowserAgent] Step {step_id} variant {variant_key} failed: {e}")
-                            ctx.mark_step_failed(step_id, f"{variant_key}: {str(e)}")
-                            execution_results.append({"step": variant_step, "variant": variant_key, "error": str(e)})
-                            log_step(f"[DEBUG] Failure: Step {step_id} Variant {variant_key} - {e}")
-                    if not variant_success:
-                        log_error(f"[BrowserAgent] All variants failed for step {step_id}")
-                        replan_count += 1
-                        if replan_count > max_replans:
-                            log_error("[BrowserAgent] Max replans reached. Aborting.")
-                            early_exit = True
-                            log_step("[DEBUG] Early exit: Max replans reached.")
-                            break
-                        # Re-perceive and replan if action fails
-                        perception = await self.browser_perception.run(url, session=session)
-                        ctx.attach_perception(step_id, perception)
-                        log_json_block(f"[DEBUG] Replan triggered after failure at step {step_id}", perception)
-                        break  # Restart plan loop
-                    # After each action, check for route change (but do not replan unless route changes)
-                    route = perception.get("route")
-                    if route is not None and route != "browser":
-                        early_exit = True
-                        log_step(f"[DEBUG] Early exit: Route changed to {route} after step {step_id}.")
+            plan = self._plan_actions(perception, instruction, session)
+            log_json_block("Planned Actions", plan)
+            print("[DEBUG] Final planned actions:", plan)
+            # 2. Execute plan
+            for idx, step in enumerate(plan):
+                step_id = f"STEP_{idx}"
+                code_variants = self._get_code_variants(plan)
+                variants = code_variants.get(step_id, {})
+                variant_success = False
+                for suffix in ["A", "B", "C"]:
+                    variant_key = f"CODE_{step_id}{suffix}"
+                    if variant_key not in variants:
+                        continue
+                    variant_step = variants[variant_key]
+                    try:
+                        result = await self.multi_mcp.call_tool(
+                            tool_name=variant_step["action"],
+                            arguments=variant_step["arguments"]
+                        )
+                        execution_results.append(result)
+                        variant_success = True
+                        log_json_block(f"[DEBUG] Success: Step {step_id} Variant {variant_key}", result)
                         break
-                if early_exit:
-                    break
-                # If we broke out of the for-loop due to a failed action, continue to replan
+                    except Exception as e:
+                        log_error(f"[BrowserAgent] Error executing step {step_id} variant {variant_key}: {e}")
                 if not variant_success:
-                    continue
-                # If all steps succeeded, break
-                break
+                    log_error(f"[BrowserAgent] All variants failed for step {step_id}")
+                    replan_count += 1
+                    if replan_count > max_replans:
+                        log_error("[BrowserAgent] Max replans reached. Aborting.")
+                        early_exit = True
+                        log_step("[DEBUG] Early exit: Max replans reached.")
+                        break
+                    # Re-perceive and replan if action fails
+                    perception = await self.browser_perception.run(url, session=session)
+                    ctx.attach_perception(step_id, perception)
+                    log_json_block(f"[DEBUG] Replan triggered after failure at step {step_id}", perception)
+                    break  # Restart plan loop
+                route = perception.get("route")
+                if route is not None and route != "browser":
+                    early_exit = True
+                    log_step(f"[DEBUG] Early exit: Route changed to {route} after step {step_id}.")
+                    break
             # 4. Goal checking & summarization
             goal_check = await self._check_goal(url, session=session)
             ctx.attach_summary(goal_check)
+            markdown_summary = self._generate_markdown_summary(url, plan, execution_results, goal_check)
             summary = {
                 "status": "success" if goal_check["goal_achieved"] else "failure",
                 "goal_analysis": goal_check,
                 "message": goal_check.get("message", "Goal check completed."),
                 "perception": goal_check.get("perception"),
-                "history": self.state["history"]
+                "history": self.state["history"],
+                "markdown_summary": markdown_summary,
+                "json_summary": {
+                    "url": url,
+                    "actions": plan,
+                    "execution_results": execution_results,
+                    "goal_check": goal_check
+                }
             }
             if isinstance(summary["message"], dict) and 'text' in summary["message"]:
                 summary["message"] = summary["message"]['text']
